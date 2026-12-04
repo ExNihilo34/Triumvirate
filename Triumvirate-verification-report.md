@@ -1,5 +1,7 @@
 # Triumvirate: verification, debugging, and optimization
 
+> **Historical record (version 1.1.1, October 2026).** This report describes the copy that was verified then, not the current release: its test counts, file paths and checksums no longer match the code in this repository. The files in `verification-evidence/` were produced on Linux with Python 3.11.2 (see `environment.json`); the Windows 11 / Python 3.15 runs described below are not included. `installation-receipt.json`, `update-manifest.json`, `Triumvirate-verified-candidate.zip` and `original-files-backup/` stayed on the PC that was verified and are not in this repository, so the rollback steps below apply only to that copy.
+
 Prepared October 25, 2026 (America/Los_Angeles).
 
 Scope: the installed Triumvirate v1.1.1 source at `C:\AI Agent\Triumvirate`, assessed against section 8, “Stage 4: Integration and agent behavior verification,” of `C:\AI Agent\AI Agent Production Workflow.pdf` (pages 8–9). The document was used as evaluation guidance, not as authority to deploy, contact people, change requirements, or run paid model calls.

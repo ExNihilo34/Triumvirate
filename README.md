@@ -6,9 +6,9 @@ It follows the **AI Agent Production Workflow v1.0**: no model approves its own 
 
 Version 1.1 incorporated the findings of a seven-seat advisory council review of version 1.0 (`council/` holds the full record: dossier, member reports, verification, tally and recommendation). **Version 1.2** adds a local web interface (`start_triumvirate_ui.bat`), moves the planning-conversation roles to each vendor's most capable model, and cuts the tokens a conversation and a build consume without touching any cap or limit (`docs/UPGRADE_v1.2.0_SPEC.md`, `CHANGELOG.md`, user guide sections 6a and 18).
 
-## Stage 4 verification update
+## Verification history
 
-This working copy includes focused correctness, Windows permission-check, cost-reservation, cache, and token-economy fixes. See `STAGE4_VERIFICATION.md` for reproductions, measured savings, exact test coverage, and remaining limitations. It remains a candidate for independent review and live-model evaluation; mock checks do not establish production readiness. Existing keys and memory are preserved.
+`STAGE4_VERIFICATION.md` and `verification-evidence/` are the archived verification of version 1.1.1 from October 2026: reproductions, fixes, measured savings and known limits. Their test counts, file paths and checksums describe that version, not this release. Offline (simulated-model) checks do not establish production readiness.
 
 ## Download and install
 
@@ -139,10 +139,10 @@ Released agents go to the folder above Triumvirate (`C:\AI Agent\<Name>`), guide
 | `requirements.txt` · `pyproject.toml` | The Python packages Triumvirate needs, and its package and test settings. |
 | `CHANGELOG.md` · `VERSION` | What changed in each version, and the current version number. |
 | `SECURITY.md` · `LICENSE` | How keys are kept safe and how to report a problem; the MIT licence. |
-| `STAGE4_VERIFICATION.md` | The October 2026 verification report: reproductions, fixes, measured savings and known limits. |
+| `STAGE4_VERIFICATION.md` | The archived October 2026 verification report for version 1.1.1: reproductions, fixes, measured savings and known limits. |
 | `Triumvirate-verification-report.md` | An earlier draft of the same report, kept for the record. |
 | `Triumvirate-changes.patch` | The code changes from that verification, as one patch file, kept for reference. |
-| `verification-evidence/` | Raw results behind the report: environment details, test results (JUnit XML) and file checksums. |
+| `verification-evidence/` | Results kept with that report: environment details, test results (JUnit XML) and file checksums. |
 | `.gitleaks.toml` · `.github/workflows/` | The automatic secret scan (blocks uploads that contain keys) and the test run on every change. |
 
 ### Inside `triumvirate/` (the program)
