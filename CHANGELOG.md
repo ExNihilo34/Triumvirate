@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 — November 30, 2026
+- New: **shared settings home.** When Triumvirate runs next to a companion app folder (set `CLAUDIA_HOME`, or keep a
+  `Claudia` folder beside it), it reads `config/triumvirate.toml` from there, so caps, weekly limits and spending
+  history are shared. On its own it uses its own `config/triumvirate.toml`, exactly as before. Tests never read it.
+- Benchmarks fall back to the ones shipped with the code when the settings home has none.
+- Safer redaction: every secret-looking setting in the environment (names with KEY, TOKEN, SECRET, PASSWORD or
+  WEBHOOK) is now scrubbed from text before it is sent to a model, not only the three model keys.
+- Fix: **Claude Code answers that ran past the output cap** were passed on as if whole, although they held only the
+  last piece. An answer that took more than one turn is now reported as cut off, so the Router asks again with a
+  larger cap or stops with a plain "cut off" message.
+- Tests moved to `tests/builder/`.
+
 ## 1.2.3 — November 19, 2026
 - Fix: **hidden tests now run at release depth.** In an upgrade build the previous version's hidden tests were run from
   `<run folder>\heldout\`, one folder shallower than the `<code folder>\evals\heldout\` they are written for. A hidden test

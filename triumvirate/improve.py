@@ -144,7 +144,17 @@ def benchmark_score(result: dict) -> float:
 
 def benchmark_specs(app_root: Path) -> list[Path]:
     """The specs `improve auto` builds. pilot_*.json files are rehearsal builds for the owner, not benchmarks."""
-    return sorted(p for p in (app_root / "benchmarks").glob("*.json") if not p.name.startswith("pilot"))
+    return sorted(p for p in benchmarks_dir(app_root).glob("*.json") if not p.name.startswith("pilot"))
+
+
+def benchmarks_dir(app_root: Path) -> Path:
+    """Benchmarks ship with the code. When settings live in Claudia's home folder (v3), fall back to the
+    code folder's own benchmarks unless the home has its own."""
+    from triumvirate.config import APP_ROOT
+    local = app_root / "benchmarks"
+    if local.is_dir() and any(local.glob("*.json")):
+        return local
+    return APP_ROOT / "benchmarks"
 
 
 def run_benchmark(cfg_path: Path | None, overrides: list[str], spec_file: Path, *, mock: bool, ui,

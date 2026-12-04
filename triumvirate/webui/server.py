@@ -258,7 +258,8 @@ class Api:
                             "summary": spec.get("summary", ""), "tier": spec.get("side_effect_tier", 0),
                             "requirements": len(spec.get("requirements") or []),
                             "attachments": (data.get("attachments") or {}).get("paths", []) if isinstance(data, dict) else []})
-        bench = cfg.app_root / "benchmarks"
+        from triumvirate.improve import benchmarks_dir
+        bench = benchmarks_dir(cfg.app_root)
         pilots = []
         if bench.exists():
             for f in sorted(bench.glob("*.json")):

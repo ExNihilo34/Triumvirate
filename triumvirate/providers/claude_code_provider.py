@@ -9,6 +9,14 @@ $0 and keeps the API-equivalent price for information (``meta["api_equivalent_us
 Safety: the child process never receives ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN (otherwise the CLI
 would bill the API key instead of the plan), runs in an empty temporary folder (no CLAUDE.md, no project
 settings), has no tools and no MCP servers, and does not save a session.
+
+Answers longer than the output cap (hand patch 2026-11-30, found on run 20261129-213440-session): the CLI
+does not return such an answer shortened. It tells the model "Output token limit hit. Resume directly" and
+lets it continue in a further turn, and the final ``result`` then holds ONLY THE LAST PIECE while the call
+still reports success. A plan arrived as its last five files that way, and a 136,000-token fix as two test
+files. So an answer that took more than one turn is reported as cut off (``truncated``), never passed on as
+if it were whole; the Router then asks once more with a larger cap and otherwise stops with a plain
+"cut off" message. Joining the pieces is not done on purpose: a line break at the seam can be lost.
 """
 
 from __future__ import annotations
@@ -27,6 +35,9 @@ STRIPPED_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_USE_BE
 LIMIT_MARKERS = ("usage limit", "limit reached", "rate limit", "out of extra usage", "weekly limit",
                  "session limit", "5-hour limit")
 LOGIN_MARKERS = ("/login", "not logged in", "please run", "invalid api key", "authentication", "oauth")
+# The CLI's own message when even its continuation turns were not enough ("Claude's response exceeded the
+# 16000 output token maximum"): the answer ran out of room, the vendor did not fail.
+CUT_OFF_MARKERS = ("output token maximum",)
 DEFAULT_TIMEOUT = 1800  # seconds; a large builder answer can take many minutes
 
 
@@ -141,7 +152,7 @@ class ClaudeCodeProvider:
                 except OSError as exc:
                     raise ProviderError(f"Claude Code could not be started ({exc})") from exc
             try:
-                return self._to_completion(proc, model)
+                return self._to_completion(proc, model, max_output_tokens)
             except ClaudeCodeLimit as exc:      # never retried: waiting a few seconds does not reset a plan limit
                 limit.append(exc)
                 return None
@@ -152,7 +163,7 @@ class ClaudeCodeProvider:
             raise limit[0]
         return result
 
-    def _to_completion(self, proc, model: str) -> Completion:
+    def _to_completion(self, proc, model: str, max_output_tokens: int = 0) -> Completion:
         out, err = proc.stdout or "", proc.stderr or ""
         try:
             data = parse_result(out)
@@ -164,6 +175,12 @@ class ClaudeCodeProvider:
                 detail = str(data.get("result") or data.get("error") or data.get("subtype") or "")
             detail = (detail or err or out).strip()[:600]
             low = detail.lower()
+            if any(m in low for m in CUT_OFF_MARKERS):
+                # Out of room even after the CLI's own continuation turns: a cut-off answer with no usable
+                # text, so the Router's cut-off handling applies instead of "a vendor could not be used".
+                cut = Completion(text="", usage=_usage(data), model=model, truncated=True)
+                cut.meta.update({"billing": "subscription", "via": "claude_code", "cut_off_detail": detail[:200]})
+                return cut
             if any(m in low for m in LIMIT_MARKERS):
                 raise ClaudeCodeLimit(
                     f"Your Claude plan's usage limit was reached ({detail}). Nothing was lost: wait for the limit "
@@ -173,18 +190,37 @@ class ClaudeCodeProvider:
                     f"401 authentication: Claude Code is not signed in with your Claude plan ({detail}). "
                     "Open a terminal, run 'claude', type /login and choose your Claude account.")
             raise RuntimeError(f"Claude Code failed (exit code {proc.returncode}): {detail or 'no message'}")
-        u = data.get("usage") or {}
-        usage = Usage(
-            input_tokens=int(u.get("input_tokens") or 0),
-            output_tokens=int(u.get("output_tokens") or 0),
-            cached_input_tokens=int(u.get("cache_read_input_tokens") or 0),
-            cache_write_tokens=int(u.get("cache_creation_input_tokens") or 0),
-        )
+        usage = _usage(data)
         stop = str(data.get("stop_reason") or "")
+        # With no tools and --max-turns 1 a whole answer is exactly one turn. More turns mean the CLI
+        # continued an answer that outgrew the cap, and `result` is only its last piece (see the module
+        # note). A CLI too old to report num_turns is judged by the token count instead: one request can
+        # never write more than the cap, so more output than the cap also means several pieces.
+        turns = _whole_number(data.get("num_turns"))
+        split = turns > 1 or (turns == 0 and 0 < int(max_output_tokens or 0) < usage.output_tokens)
         completion = Completion(text=str(data.get("result") or ""), usage=usage, model=model,
-                                truncated=(stop == "max_tokens"))
+                                truncated=(stop == "max_tokens") or split)
         completion.meta["billing"] = "subscription"
         completion.meta["via"] = "claude_code"
+        if split:
+            completion.meta["split_answer"] = turns or True
         if data.get("total_cost_usd") is not None:
             completion.meta["cli_cost_estimate_usd"] = float(data["total_cost_usd"])
         return completion
+
+
+def _whole_number(value) -> int:
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _usage(data: dict | None) -> Usage:
+    u = (data or {}).get("usage") or {}
+    return Usage(
+        input_tokens=_whole_number(u.get("input_tokens")),
+        output_tokens=_whole_number(u.get("output_tokens")),
+        cached_input_tokens=_whole_number(u.get("cache_read_input_tokens")),
+        cache_write_tokens=_whole_number(u.get("cache_creation_input_tokens")),
+    )
