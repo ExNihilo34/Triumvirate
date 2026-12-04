@@ -47,9 +47,10 @@ def load_keys(cfg: Config) -> None:
 def make_router(cfg: Config, *, mock: bool = False, run_dir: Path | None = None, run_id: str = "",
                 budget: Budget | None = None, use_cache: bool = True) -> Router:
     providers_needed = {r.provider for r in cfg.roles.values()}
+    if not mock:
+        load_keys(cfg)  # first, so TRIUMVIRATE_CLAUDE_CODE in .env counts here as it does in doctor
     cc = claude_code_settings(cfg)
     if not mock:
-        load_keys(cfg)
         # With Claude Code switched on the Anthropic seat uses the Claude plan, so no Anthropic key is needed.
         need_keys = providers_needed - ({"anthropic"} if cc["enabled"] else set())
         missing = missing_keys(need_keys)

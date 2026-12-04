@@ -73,7 +73,7 @@ def _parser() -> argparse.ArgumentParser:
     im = sub.add_parser("improve", help="self-improvement")
     im.add_argument("action", nargs="?", default="report", choices=["report", "auto", "rollback", "lessons"])
     d = sub.add_parser("doctor", help="check your setup")
-    d.add_argument("--ping", action="store_true", help="make one tiny call to each provider (costs < $0.001)")
+    d.add_argument("--ping", action="store_true", help="make one tiny call to each configured model (a few cents in total)")
     w = sub.add_parser("ui", help="open the web interface in your browser")
     w.add_argument("--port", type=int, default=0, help="port on 127.0.0.1 (default: a free one)")
     w.add_argument("--no-browser", action="store_true", help="do not open the browser automatically")

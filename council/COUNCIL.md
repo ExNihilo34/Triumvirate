@@ -11,7 +11,7 @@
   design reworked first? If (b) or (c), which changes, in what order?
 - **Market or domain, and geography:** a personal developer tool used by one non-expert owner on a Windows 11
   PC in the United States; it calls three commercial LLM APIs (Anthropic, OpenAI, Google) to build other
-  Python agents (a travel companion, a grocery-ordering agent, a crypto-trading agent are the owner's stated
+  Python agents (a travel companion, a grocery-ordering agent, a trading agent are the owner's stated
   projects). Time horizon: the next few weeks of use.
 - **Goal and success measure:** the first real builds release working agents with no escalation that the
   owner cannot resolve, actual build cost inside the range shown before the build, no leaked secrets, no
@@ -132,7 +132,7 @@ only as clearly labelled competitor-perspective archetypes built from public inf
 - **Group:** Consumers. **Weight:** 2.
 - **Archetype note:** a non-programmer who builds personal AI agents with AI help; a quick learner; not
   modelled on any real person.
-- **Mandate:** get working agents for real tasks (travel companion, grocery ordering, crypto trading) without
+- **Mandate:** get working agents for real tasks (travel companion, grocery ordering, trading) without
   having to debug code, and without surprise bills.
 - **Incentives:** pays every API bill personally; loses time when things break; gains when a build "just works".
 - **Knowledge:** their own goals and tolerance for cost; double-clicking .bat files; following plain-language

@@ -22,7 +22,7 @@ if errorlevel 1 (
   if exist .env.parked ren .env.parked .env
   echo.
   echo *** TRIUMVIRATE'S OWN TESTS FAILED ON THIS PC. ***
-  echo Do not start a paid build yet. Show this window to your assistant.
+  echo Do not start a paid build yet. Show this window to your AI assistant.
   set TESTS_OK=0
 ) else (
   if exist .env.parked ren .env.parked .env

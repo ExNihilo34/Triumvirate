@@ -1,5 +1,7 @@
 # Triumvirate: verification, debugging, and optimization
 
+> **Historical record (version 1.1.1, October 2026).** This report describes the copy that was verified then, not the current release: its test counts, file paths and checksums no longer match the code in this repository. The files in `verification-evidence/` were produced on Linux with Python 3.11.2 (see `environment.json`); the Windows 11 / Python 3.15 runs described below are not included. `installation-receipt.json`, `update-manifest.json`, `Triumvirate-verified-candidate.zip` and `original-files-backup/` stayed on the PC that was verified and are not in this repository, so the rollback steps below apply only to that copy.
+
 Prepared October 25, 2026 (America/Los_Angeles).
 
 Scope: the installed Triumvirate v1.1.1 source at `C:\AI Agent\Triumvirate`, assessed against section 8, “Stage 4: Integration and agent behavior verification,” of `C:\AI Agent\AI Agent Production Workflow.pdf` (pages 8–9). The document was used as evaluation guidance, not as authority to deploy, contact people, change requirements, or run paid model calls.
@@ -30,7 +32,7 @@ The original 143-case suite produced **140 passes, two failures, and one skip** 
 
 The existing parallel-budget test fixture was updated from a half-output reservation to a full-output reservation. Its required outcome remains exactly one admitted concurrent call and two rejected calls; it was not weakened. The full-suite run that had already collected the old fixture is retained, together with the passing targeted rerun.
 
-Final single-invocation results after Stage 5 remediation (`F5-01`–`F5-04`): **166 passed, 0 unresolved test failures, 1 platform-specific skip** (167 cases) in a single clean full-suite invocation. The skipped POSIX process-tree test is supplemented by the passing Windows host probe. `verification-evidence/final-results.json` maps every case to its raw evidence.
+Final single-invocation results after Stage 5 remediation (`F5-01`–`F5-04`): **166 passed, 0 unresolved test failures, 1 platform-specific skip** (167 cases) in a single clean full-suite invocation. The skipped POSIX process-tree test is supplemented by the passing Windows host probe. `verification-evidence/final-results.json` maps every case to its raw evidence (in that committed Linux run the skipped case is the Windows-only case-variant test instead).
 
 ## Section 8 coverage
 
@@ -86,11 +88,11 @@ This is a synthetic inventory benchmark, not an end-to-end build speed claim. Th
 5. **Review and approval coverage has structural limits.** Large reviews can receive summaries or truncated diffs. The existing owner-acceptance and test-oracle policies also require an explicit requirements/governance decision before claiming strict adherence to the entire PDF. This pass corrected the demonstrated final-decision false approvals without redesigning those policies.
 6. **Independent final-candidate review is pending.** A reviewer who did not author these changes should examine the patch, final files, tests and this evidence before production release, as described in section 9 of the supplied workflow. No independent approval is implied by this self-check.
 
-Post-install verification: all **30 focused checks passed against the installed folder**, including the new Stage 4 cases, token-economy cases, all three provider-adapter checks, budget concurrency and both process-lock tests. Installed files matched the candidate SHA-256 values. See `verification-evidence/installed-smoke.xml` and `installation-receipt.json`.
+Post-install verification: all **30 focused checks passed against the installed folder**, including the new Stage 4 cases, token-economy cases, all three provider-adapter checks, budget concurrency and both process-lock tests. Installed files matched the candidate SHA-256 values. See `installation-receipt.json` (not included in this repository). The committed `verification-evidence/installed-smoke.xml` holds 44 cases: 43 passed, 1 skipped.
 
 ## Reproduction and artifacts
 
-Environment details and exact source hashes are in `verification-evidence/environment.json`, `verification-evidence/source-baseline-sha256.json`, and `update-manifest.json`. The tested runtime was the installed agent's venv: Python 3.15.0, pytest 9.1.1, Windows 11. Provider SDK versions are recorded in the environment file.
+Environment details and exact source hashes are in `verification-evidence/environment.json`, `verification-evidence/source-baseline-sha256.json`, and `update-manifest.json` (not included in this repository). The tested runtime was the installed agent's venv: Python 3.15.0, pytest 9.1.1, Windows 11. Provider SDK versions are recorded in the environment file; the committed environment file records the Linux / Python 3.11.2 run, not that Windows venv.
 
 Run from the updated agent folder:
 
@@ -101,10 +103,10 @@ Run from the updated agent folder:
 During this review, pytest's temporary directory was placed in the working copy because the app's default temporary directory was inaccessible. The command above uses normal local defaults outside that restricted environment.
 
 - `Triumvirate-changes.patch`: full changes for independent review.
-- `Triumvirate-verified-candidate.zip`: source candidate, excluding installed keys, memory, virtual environments and caches.
-- `update-manifest.json`: before/after SHA-256 for every changed file.
-- `original-files-backup/`: original versions of replaced files.
-- `installation-receipt.json`: installation and hash-check result.
-- `verification-evidence/`: raw test results, environment, measured trials and timeout evidence, including failed baseline/reproducer runs.
+- `Triumvirate-verified-candidate.zip` (not included in this repository): source candidate, excluding installed keys, memory, virtual environments and caches.
+- `update-manifest.json` (not included in this repository): before/after SHA-256 for every changed file.
+- `original-files-backup/` (not included in this repository): original versions of replaced files.
+- `installation-receipt.json` (not included in this repository): installation and hash-check result.
+- `verification-evidence/` (included): environment details, JUnit test results and source checksums.
 
 Rollback: restore the files listed in the manifest from `original-files-backup/`; files whose `before_sha256` is null were newly added and may be removed. Restore only those listed files. Neither applying nor rolling back this update requires replacing `.env`, `memory/`, or `.venv/`.

@@ -173,13 +173,20 @@ def parse_override(text: str) -> tuple[str, Any]:
 
 def load_config(path: Path | None = None, *, extra_overrides: list[str] | None = None,
                 use_memory_overrides: bool = True) -> Config:
+    explicit = path is not None
     path = Path(path) if path else default_config()
     if not path.exists():
-        raise ConfigError(f"Config file not found: {path}")
+        hint = "" if explicit else (" Run Triumvirate from its downloaded folder (setup_triumvirate.bat, or "
+                                    "'python -m triumvirate' inside it); 'pip install .' does not copy the "
+                                    "config folder.")
+        raise ConfigError(f"Config file not found: {path}.{hint}")
     with path.open("rb") as fh:
         raw = tomllib.load(fh)
 
-    app_root = path.resolve().parent.parent
+    # The folder above config/ holds .env, memory and runs. A settings file kept anywhere else uses the
+    # code folder's, instead of quietly moving them one folder up.
+    resolved = path.resolve()
+    app_root = resolved.parent.parent if resolved.parent.name.lower() == "config" else APP_ROOT
     cfg = Config(raw=raw, app_root=app_root)
 
     base_raw = copy.deepcopy(raw)

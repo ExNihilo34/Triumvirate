@@ -20,7 +20,7 @@ I am the person who double-clicks the .bat files, pays every bill and gets the e
 
 5. **Predictable cost is my first priority, and the one number that would calibrate my trust is missing.** The release screen and `docs\COST_REPORT.txt` give the actual total by stage and model, but never say "estimated $0.92, actual $X". After the first real build I would have to scroll back to compare. The estimate screen also does not say what the dossier admits (E1): that it has never been checked against a real build. I want one honest line in each place.
 
-6. **What I gain from B + D:** every stop I am likely to meet in the first weeks becomes something I can act on from the screen; the first paid build is a known-size, no-secrets, no-network agent under a $3 cap that exercises all eight models, the Windows .bat files and the estimate; and my real agents (travel companion first, grocery second, crypto last) start only after I have seen one real cost figure next to one real estimate. What I lose: a few hours of assistant time and one or two days. I accept that trade.
+6. **What I gain from B + D:** every stop I am likely to meet in the first weeks becomes something I can act on from the screen; the first paid build is a known-size, no-secrets, no-network agent under a $3 cap that exercises all eight models, the Windows .bat files and the estimate; and my real agents (travel companion first, grocery second, trading last) start only after I have seen one real cost figure next to one real estimate. What I lose: a few hours of assistant time and one or two days. I accept that trade.
 
 ## 2. Where the dossier is wrong, incomplete or mis-posed
 
@@ -39,7 +39,7 @@ I am the person who double-clicks the .bat files, pays every bill and gets the e
 
 | Claim | Type | Source or method |
 |---|---|---|
-| The demo always plays the same WordCount script whatever I type; the screen does not say so. | fact | Ran `--mock` twice with different descriptions (word counter; the guide's Costco example). Both replied "Here is the plan: a small WordCount tool..." Banner says only "MOCK MODE: simulated models, no API calls, no charges." Only the REM line in demo_offline.bat mentions WordCount. |
+| The demo always plays the same WordCount script whatever I type; the screen does not say so. | fact | Ran `--mock` twice with different descriptions (word counter; the guide's grocery-order example). Both replied "Here is the plan: a small WordCount tool..." Banner says only "MOCK MODE: simulated models, no API calls, no charges." Only the REM line in demo_offline.bat mentions WordCount. |
 | A mock run resumed without `--mock` uses real providers. | fact | Escalated a mock run (weekly cap $0.01), put placeholder keys in `.env`, ran the printed resume command. Output: "ESCALATED TO YOU at stage 'build': An AI provider could not be reached after retries. AuthenticationError: Error code: 401 - ... 'invalid x-api-key'". `state.json` keys contain no mock flag; `ledger.jsonl` has `"mock": true` per call. Disclosure: this one unauthenticated request did reach the vendor's authentication layer despite my attempt to block the network with proxy variables; no key was valid, nothing was charged; I made no other non-mock call and deleted the fake `.env` immediately. |
 | `doctor --ping` pings only the three conversation models. | fact | cli.py lines 382-394: loop over `("council_claude", "council_gemini", "council_openai")`. The guide (section 3, 4) presents `--ping` as the readiness check. |
 | Pre-build OVER LIMIT and a run cap below the estimate do not block the y/n; Stage 0 is spent before the stop. | fact | Config copies with Opus cap $0.01 and run cap $0.03; screens quoted in section 1. |
@@ -109,7 +109,7 @@ I am the person who double-clicks the .bat files, pays every bill and gets the e
 
 **Risks I will accept explicitly, and want told to me in the guide's "Honest limitations" and once on screen before the first real build:** the estimate is uncalibrated and the real bound is the $15 run cap and $77 weekly ceiling; generated code and attached agents' old tests run on my PC with network access, so any credentials file inside an agent folder I attach is reachable, and I will move the trading agent's credentials out of its folder before I ever attach it; quality escalations will need my assistant; Windows behaviour is untested until I run setup.
 
-**Red lines:** I will not run a first paid build that one of my real agents depends on until the all-model ping passes. I will not accept any change that makes me edit code to run or resume a build. I will not attach the live trading agent until the champion measurement either runs with its credentials unreachable or asks me first. I will not accept a release screen that hides the gap between estimate and actual.
+**Red lines:** I will not run a first paid build that one of my real agents depends on until the all-model ping passes. I will not accept any change that makes me edit code to run or resume a build. I will not attach the trading agent until the champion measurement either runs with its credentials unreachable or asks me first. I will not accept a release screen that hides the gap between estimate and actual.
 
 ## 7. One line
 

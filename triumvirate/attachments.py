@@ -405,9 +405,11 @@ class AttachmentSet:
                 s.dropped.append(f"{p} ({exc})")
                 continue
         base = data.get("base_index")
-        if base is not None and base in kept:
-            s.base_index = kept.index(base)
-        elif base is not None:
+        if "base_index" in data:
+            # Restore the saved choice exactly: None means "reference only" (/base none), and a
+            # base that could not be loaded again must not be replaced by another attached agent.
+            s.base_index = kept.index(base) if base is not None and base in kept else None
+        if base is not None and base not in kept:
             s.dropped.append(f"the agent being improved (attachment {base + 1}) could not be loaded")
         s.analysis = data.get("analysis")
         s.note = data.get("note", "")

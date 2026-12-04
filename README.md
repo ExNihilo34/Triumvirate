@@ -6,15 +6,17 @@ It follows the **AI Agent Production Workflow v1.0**: no model approves its own 
 
 Version 1.1 incorporated the findings of a seven-seat advisory council review of version 1.0 (`council/` holds the full record: dossier, member reports, verification, tally and recommendation). **Version 1.2** adds a local web interface (`start_triumvirate_ui.bat`), moves the planning-conversation roles to each vendor's most capable model, and cuts the tokens a conversation and a build consume without touching any cap or limit (`docs/UPGRADE_v1.2.0_SPEC.md`, `CHANGELOG.md`, user guide sections 6a and 18).
 
-## Stage 4 verification update
+## Verification history
 
-This working copy includes focused correctness, Windows permission-check, cost-reservation, cache, and token-economy fixes. See `STAGE4_VERIFICATION.md` for reproductions, measured savings, exact test coverage, and remaining limitations. It remains a candidate for independent review and live-model evaluation; mock checks do not establish production readiness. Existing keys and memory are preserved.
+`STAGE4_VERIFICATION.md` and `verification-evidence/` are the archived verification of version 1.1.1 from October 2026: reproductions, fixes, measured savings and known limits. Their test counts, file paths and checksums describe that version, not this release. Offline (simulated-model) checks do not establish production readiness.
 
 ## Download and install
 
 1. Click the green **Code** button on this page, then **Download ZIP**, and unzip it (or `git clone` it).
 2. Follow the Quick start below: install Python, double-click `setup_triumvirate.bat`, then add your own API keys to `.env`.
 3. Try `demo_offline.bat` first: it uses simulated models, needs no keys and costs nothing.
+
+Triumvirate runs from the folder you downloaded (`setup_triumvirate.bat`, or `pip install -r requirements.txt` then `python -m triumvirate` inside the folder). Installing it as a package with `pip install .` is not supported: the settings in `config/` are not copied.
 
 The folder layout in the guide (`C:\AI Agent\...`) is only the suggested default; finished agents go to the folder above Triumvirate, wherever you put it.
 
@@ -25,6 +27,8 @@ The folder layout in the guide (`C:\AI Agent\...`) is only the suggested default
 3. Open `.env` in Notepad and paste your `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and `GEMINI_API_KEY`.
 4. Double-click `demo_offline.bat` (simulated models, no keys, no cost: it always builds the same small WordCount demo), then `check_setup.bat` (pings all eight configured models once, a few cents).
 5. Recommended first paid build: `run_pilot.bat` (a tiny rehearsal agent, run cap $4 for that build only; user guide section 5). The first paid build shows a one-time notice and asks you to type `yes`. Then `start_triumvirate.bat` (command line) or `start_triumvirate_ui.bat` (web interface in your browser) for your real agents.
+
+Optional: if you have a Claude plan, the Claude roles can use it instead of `ANTHROPIC_API_KEY`. Double-click `install_claude_code.bat`, then `check_claude_code.bat`, then set `enabled = true` under `[claude_code]` in `config\triumvirate.toml`. It is off by default.
 
 ## The web interface (version 1.2)
 
@@ -100,7 +104,6 @@ Triumvirate/
   .env                      your API keys (create from .env.example)
   triumvirate/              the program (prompts/ holds the role prompts; webui/ the web interface)
   docs/                     upgrade specifications (v1.2.0)
-  backups/                  compressed copies of previous versions (the installer puts them here)
   tests/                    Triumvirate's own test suite (offline)
   benchmarks/               specs used by `improve auto`
   council/                  the advisory council review of v1.0 (start with RECOMMENDATION.md)
@@ -136,11 +139,11 @@ Released agents go to the folder above Triumvirate (`C:\AI Agent\<Name>`), guide
 | `requirements.txt` · `pyproject.toml` | The Python packages Triumvirate needs, and its package and test settings. |
 | `CHANGELOG.md` · `VERSION` | What changed in each version, and the current version number. |
 | `SECURITY.md` · `LICENSE` | How keys are kept safe and how to report a problem; the MIT licence. |
-| `STAGE4_VERIFICATION.md` | The October 2026 verification report: reproductions, fixes, measured savings and known limits. |
+| `STAGE4_VERIFICATION.md` | The archived October 2026 verification report for version 1.1.1: reproductions, fixes, measured savings and known limits. |
 | `Triumvirate-verification-report.md` | An earlier draft of the same report, kept for the record. |
 | `Triumvirate-changes.patch` | The code changes from that verification, as one patch file, kept for reference. |
-| `verification-evidence/` | Raw results behind the report: environment details, test results (JUnit XML) and file checksums. |
-| `.gitleaks.toml` · `.github/workflows/` | The automatic secret scan (blocks uploads that contain keys) and the test run on every change. |
+| `verification-evidence/` | Results kept with that report: environment details, test results (JUnit XML) and file checksums. |
+| `.gitleaks.toml` · `.github/workflows/` | The automatic secret scan, which checks every push and pull request and flags any key it finds so it can be removed and the key changed; and the tests, which run on Windows and Linux for every pull request and every push to main. |
 
 ### Inside `triumvirate/` (the program)
 
@@ -173,7 +176,7 @@ Generated code runs on your PC, as you. What Triumvirate guarantees: keys are st
 ## Development
 
 ```
-python -m pytest -q          # 214 cases; 213 passed + 1 platform skip, offline (simulated models)
+python -m pytest             # 239 cases; 238 passed + 1 platform skip, offline (simulated models)
 ```
 
 

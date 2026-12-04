@@ -238,6 +238,18 @@ def audit_line(summary: dict) -> str:
             f"during tests: {first}. See docs/SANDBOX_AUDIT.jsonl.")
 
 
+def split_command(command: str, *, windows: bool | None = None) -> list[str]:
+    """Split a command line into arguments. On Windows backslashes in paths are kept (posix=False), and one
+    pair of surrounding quotes is removed from each argument so the program gets the plain value."""
+    import shlex
+
+    windows = (os.name == "nt") if windows is None else windows
+    args = shlex.split(command, posix=not windows)
+    if windows:
+        args = [a[1:-1] if len(a) >= 2 and a[0] == a[-1] and a[0] in "\"'" else a for a in args]
+    return args
+
+
 class Sandbox:
     def __init__(self, project_dir: Path, env_dir: Path, *, test_timeout: int = 600,
                  pip_timeout: int = 900, system_site_packages: bool = False, network: str = "allow",
@@ -374,9 +386,7 @@ class Sandbox:
 
     def run_backtest(self, command: str, *, report_dir: Path) -> tuple[CommandResult, dict]:
         """Run a backtest command; metrics come from backtest_report.json or the last JSON line."""
-        import shlex
-
-        args = shlex.split(command, posix=(os.name != "nt"))
+        args = split_command(command)
         if args and args[0] in {"python", "python3", "py"}:
             args[0] = str(self.python())
         report = self.project_dir / "backtest_report.json"

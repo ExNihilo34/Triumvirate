@@ -3,6 +3,7 @@ REM Installs Claude Code with Anthropic's official installer (https://claude.ai/
 REM rights needed; installs to %USERPROFILE%\.local\bin\claude.exe), then starts the sign-in with your Claude plan.
 REM Log: ..\Triumvirate_runs\claude_code_install.txt
 cd /d "%~dp0"
+if not exist "..\Triumvirate_runs" mkdir "..\Triumvirate_runs"
 set "LOG=..\Triumvirate_runs\claude_code_install.txt"
 set "CL=%USERPROFILE%\.local\bin\claude.exe"
 echo === Claude Code install %date% %time% === > "%LOG%"

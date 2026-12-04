@@ -27,8 +27,8 @@ delays my agents for things nobody has seen a real model do.
    - A demo run resumed with the printed command spends real money finishing a pretend agent (ADDENDUM item 8, my own
      finding, verifier V44 confirmed by reading). Nothing on screen tells me the run changed from free to paid.
    - The one safety sentence the guide gives me about my keys is false in effect (ADDENDUM item 3; guide lines 395-396),
-     and two commands the guide tells me to run "any time" run generated tests next to a live `.env` (item 9). My crypto
-     agent is live on this PC (fact: dossier §2). "An agent that spends money unexpectedly" is my red line.
+     and two commands the guide tells me to run "any time" run generated tests next to a live `.env` (item 9). My trading
+     agent is on this PC (fact: dossier §2). "An agent that spends money unexpectedly" is my red line.
    Option A as written in the tally fixes the `.env` folder layout but leaves all three of the above open. The
    maintainer's bound of about $16.50 per run (estimate, F9 arithmetic, verifier V32) caps the money; it does not cap the
    trust. If the first "AGENT READY" is hollow I will build the travel companion on top of it.

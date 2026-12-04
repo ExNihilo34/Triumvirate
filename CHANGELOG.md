@@ -1,9 +1,44 @@
 # Changelog
 
+## Unreleased
+- Changed: **Claude Code is now off in the shipped settings**, so the API-key setup the README and user guide describe
+  works on a fresh install. To use a Claude plan for the Claude roles, run `install_claude_code.bat`, then
+  `check_claude_code.bat`, then set `enabled = true` under `[claude_code]` in `config\triumvirate.toml` (or set
+  `TRIUMVIRATE_CLAUDE_CODE=1`).
+- Fix: building later from a saved specification (`build --spec`, or Build in the web interface) no longer turns an
+  attached agent you marked "reference only" (`/base none`) into an upgrade of that agent.
+- Fix: the safety-level question now matches whole words, so "it reads stock fundamentals and sorts them in order"
+  no longer raises the agent to tier 2. Common word forms still count ("ordering", "traded", "payouts", "emailed"),
+  a plain "none" or "no" keeps the proposed level, and a side effect named after it still raises the level ("no
+  money, but it places orders" gives tier 2).
+- Fix: `TRIUMVIRATE_CLAUDE_CODE` set in `.env` now applies to builds as well as to `doctor`.
+- Fix: on Windows, a quoted argument in a backtest command (for example `--data "data/sample prices.csv"`) no longer
+  reaches the agent with the quote marks still attached.
+- Fix: with `--config` pointing at a settings file outside a `config` folder, `.env`, memory and runs are no longer
+  looked for one folder too high.
+- Fix: `install_claude_code.bat` and `check_claude_code.bat` create `..\Triumvirate_runs` before writing their log, so
+  the installer also works before setup has run.
+- Changed: Triumvirate runs from its downloaded folder; `pip install .` is not supported, and the `triumvirate`
+  command entry that could never find its settings was removed (`python -m triumvirate` is unchanged).
+- The help for `doctor --ping` gives the real cost: one tiny call to each configured model, a few cents in total.
+- The one-time notice before the first paid build and the user guide are now written for any user, not for one PC
+  and its agents. Users who already accepted the notice are not asked again.
+- User guide: the default run cap is $20 (as in the settings), the planning-conversation cost and the weekly table
+  match the version 1.2 models, the build costs use Gemini 4 Argon's current price (in effect since November 30,
+  2026), and the backups/rollback note that only applied to one PC is gone.
+- README: the secret scan is described as what it does (it checks every push and pull request and flags any key it
+  finds), the test count is current, and the version 1.1.1 verification report is marked as a historical record.
+- SECURITY.md: if the "Report a vulnerability" button is not shown, open an issue that only asks for a private
+  contact, with no details of the problem.
+- The tests now run in GitHub Actions on Windows and Linux, with Python 3.11 and 3.13.
+- The `council/` review records and the user guide's examples no longer include private project details.
+- `.gitignore` now covers Python build output (`build/`, `dist/`, `*.egg-info/`).
+
 ## 1.3.0 — November 30, 2026
-- New: **shared settings home.** When Triumvirate runs next to a companion app folder (set `CLAUDIA_HOME`, or keep a
-  `Claudia` folder beside it), it reads `config/triumvirate.toml` from there, so caps, weekly limits and spending
-  history are shared. On its own it uses its own `config/triumvirate.toml`, exactly as before. Tests never read it.
+- New: **shared settings home (advanced).** If the environment variable `CLAUDIA_HOME` points to a folder containing
+  `config/triumvirate.toml`, that file is used instead of the shipped `config/triumvirate.toml`, so caps, weekly limits
+  and spending history can be shared with a companion app. Most users can ignore this; without it Triumvirate uses its
+  own `config/triumvirate.toml`, exactly as before. Tests never read it.
 - Benchmarks fall back to the ones shipped with the code when the settings home has none.
 - Safer redaction: every secret-looking setting in the environment (names with KEY, TOKEN, SECRET, PASSWORD or
   WEBHOOK) is now scrubbed from text before it is sent to a model, not only the three model keys.

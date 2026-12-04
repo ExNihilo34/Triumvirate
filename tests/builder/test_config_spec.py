@@ -31,6 +31,17 @@ def test_memory_overrides_applied(app, cfg):
     assert load_config(app, use_memory_overrides=False).role("debugger").model == "gpt-5.6-terra"
 
 
+
+def test_config_outside_a_config_folder_keeps_the_code_folder_as_root(app, tmp_path):
+    # --config my_settings.toml must not quietly move .env, memory and runs one folder up.
+    from triumvirate.config import APP_ROOT
+
+    loose = tmp_path / "elsewhere" / "my_settings.toml"
+    loose.parent.mkdir()
+    loose.write_text(app.read_text(encoding="utf-8"), encoding="utf-8")
+    assert load_config(loose, use_memory_overrides=False).app_root == APP_ROOT
+    assert load_config(app, use_memory_overrides=False).app_root == app.parent.parent.resolve()
+
 def test_spec_from_dict_validates_and_sanitises():
     s = AgentSpec.from_dict({**SPEC, "package": "Word Count!", "requirements": ["counts words", "handles empty"]})
     assert s.package == "word_count" and [r.id for r in s.requirements] == ["R1", "R2"]

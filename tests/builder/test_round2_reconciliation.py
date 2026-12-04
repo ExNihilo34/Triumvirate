@@ -137,7 +137,7 @@ def test_notice_text_matches_the_owner_seats_five_points():
     text = " ".join(acknowledgement_text(run_cap=15, weekly_total=77).split())   # the screen wraps lines
     for phrase in ("checked against 0 real builds", "probably low for the Claude parts", "$15.00", "$77.00",
                    "runs on this PC as you", "removed from its environment", "files outside Triumvirate's run folder",
-                   "written to misbehave", "public internet", "ESCALATION.md", "never run on a Windows PC",
+                   "written to misbehave", "public internet", "ESCALATION.md", "may differ from the ones",
                    "demo_offline.bat"):
         assert phrase in text, phrase
     import re

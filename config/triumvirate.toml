@@ -37,7 +37,7 @@ last_reply_chars = 900       # how much of Triumvirate's previous reply the advi
 # Run the Anthropic roles (planner, builder, spec writer, remediator, council seat...) through the Claude Code
 # program signed in with your Claude plan instead of the Anthropic API key. Those calls cost $0 here and use
 # your plan's usage limits. Gemini and OpenAI roles still use their API keys. Test first: check_claude_code.bat
-enabled = true              # true = use the Claude plan; false = use ANTHROPIC_API_KEY
+enabled = false             # true = use the Claude plan; false = use ANTHROPIC_API_KEY
 executable = ""             # leave empty to find "claude" automatically, or give the full path to claude.exe
 timeout_seconds = 1800      # give up on one call after this long
 

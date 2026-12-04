@@ -511,9 +511,21 @@ class Council:
         answer = self.ui.ask("\n" + TIER_QUESTION + "\n> ").strip().lower()
         proposed = int(spec.side_effect_tier)
         wanted = proposed
-        if any(w in answer for w in ("money", "order", "trade", "fund", "pay", "both", "buy", "sell")):
+        # A bare "none"/"no" keeps the proposed tier. After a leading "none"/"no", a side effect named
+        # after "but", "except" or "however" still counts ("no money, but it places orders"); any other
+        # answer is checked in full. Whole words only, so "fundamentals", "repayment" or "postgres" do
+        # not raise the tier, and "order" is not counted in the phrase "in order".
+        first, _, rest = re.sub(r"[\s,.;:!?-]+", " ", answer).strip().partition(" ")
+        checked = answer
+        if first in {"none", "no", "n", "nothing"}:
+            contrast = re.search(r"\b(?:but|except|however)\b(.*)", answer, re.S)
+            checked = contrast.group(1) if contrast else rest
+        if re.search(r"\b(?:money|both|orders|ordered|ordering|trad(?:e|es|ed|er|ers|ing)|"
+                     r"fund(?:s|ed|ing)?|pay(?:s|ing|ment|ments|out|outs)?|paid|buy(?:s|ing)?|bought|"
+                     r"sell(?:s|ing)?|sold)\b|(?<!\bin )\border\b", checked):
             wanted = 2
-        elif any(w in answer for w in ("message", "email", "post", "send", "yes")):
+        elif re.search(r"\b(?:messag(?:e|es|ed|ing)|e-?mail(?:s|ed|ing)?|post(?:s|ed|ing)?|"
+                       r"send(?:s|ing)?|sent|yes)\b", checked):
             wanted = max(1, proposed)
         if wanted > proposed:
             spec.side_effect_tier = wanted
