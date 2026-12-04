@@ -187,10 +187,10 @@ These figures come from Triumvirate's own cost model. UNTIL YOU HAVE DONE A
 REAL BUILD, THE MODEL IS UNCALIBRATED: nobody has yet compared it with a
 real bill. After each real build Triumvirate records estimate-versus-actual
 and shows you, on every later estimate screen, how far off it has been. The
-only enforced number is the run budget cap ($15 per build by default).
+only enforced number is the run budget cap ($20 per build by default).
 
-  Planning conversation        about $0.03-0.06 per message
-                               typical whole conversation: $0.25-0.60
+  Planning conversation        about $0.15-0.20 per message on average
+                               typical 15-message conversation: $2.50-3.00
   Reading attached files       up to about $0.10 per set of attachments
   Building a small agent       expected ~$1.10   (model range $0.70-2.10)
     (a few functions, ~8 files)
@@ -203,29 +203,36 @@ only enforced number is the run budget cap ($15 per build by default).
   Self-improvement benchmark   capped at $20 per session by default
     (improve auto)             (builds 2 test agents with 4 setups) - rare
 
-  Typical total per new agent, conversation included: about $1.25-3.50.
-  Hard ceiling per build: $15 (the run budget; you can change it).
+  Typical total per new agent, conversation included: about $3.50-5.50.
+  Hard ceiling per build: $20 (the run budget; you can change it).
 
 WEEKLY SPENDING BY MODEL (Triumvirate's own limits, enforced)
 -------------------------------------------------------------
-Expected spend for one medium agent (conversation + build) and the default
-weekly limit for each model:
+Expected spend for building one medium agent (the build only) and the
+default weekly limit for each model:
 
-  Model              Job                          Per agent   Weekly limit
+  Model              Job                          Per build   Weekly limit
   -----------------  ---------------------------  ---------   ------------
-  claude-opus-5-5    plans and writes the code        $0.84         $25.00
-  claude-sonnet-5-5  conversation, spec, fixes        $0.35         $10.00
+  claude-opus-5-5    advice, replies, spec, code      $0.84         $25.00
+  claude-sonnet-5-5  fixes review findings            $0.13         $10.00
   gpt-5.6-terra      writes tests, debugs             $0.24         $10.00
-  gemini-4-argon     reviews code                     $0.17         $10.00
-  gemini-3.8-flash   advice, coverage, file reading   $0.05          $3.00
-  gpt-5.6-luna       advice, feasibility check        $0.02          $3.00
-  gpt-5.6-sol        hard debugging (only if needed)  $0.00         $15.00
-  claude-haiku-5-5   lessons learned                 <$0.01          $1.00
+  gemini-4-argon     advice, reviews and checks       $0.17         $10.00
+  gemini-3.8-flash   spec check, coverage, files      $0.01          $3.00
+  gpt-5.6-luna       feasibility check                $0.00          $3.00
+  gpt-5.6-sol        advice, hard debugging           $0.00         $15.00
+  claude-haiku-5-5   triage, repairs, lessons        <$0.01          $1.00
 
-With these limits you could build roughly 25-30 medium agents a week before
-a limit stops you (Opus runs out first). If every limit were used up, the
-most Triumvirate could spend in one week is $77. Every model named in the
-settings must have a weekly limit; Triumvirate refuses to start otherwise.
+The planning conversation comes on top: about $2.50-3.00 for 15 messages,
+the largest share on Claude Opus 5.5, the rest on Gemini 4 Argon, GPT-5.6
+Sol, GPT-5.6 Luna and Claude Haiku 5.5. Because Opus does both the
+conversation and the code, its limit is usually the first one reached; how
+many agents fit in a week depends mostly on how long your conversations
+are, and every estimate screen shows how the next build fits your weekly
+limits. If every limit were used up, the most Triumvirate could spend in
+one week is $77. Every model named in the settings must have a weekly
+limit; Triumvirate refuses to start otherwise. With Claude Code switched on
+(see the Anthropic entry above) the Claude models' calls are recorded at $0
+and do not count against these limits.
 
 ==============================================================================
 4. FIRST-TIME SETUP, STEP BY STEP
@@ -301,7 +308,7 @@ Things you are accepting when you type yes on the first paid build - the
 same five points the screen shows, in plain words:
 1. COST. The estimate has been checked against 0 real builds. It is probably
    low for the Claude parts. The numbers that actually stop a build are the
-   run cap ($15 unless you change it; $4 for the pilot) and the weekly caps
+   run cap ($20 unless you change it; $4 for the pilot) and the weekly caps
    ($77 in total). You see "estimated vs actual" when the build finishes.
 2. YOUR KEYS AND YOUR PC. Code written by the AI runs on this PC as you while
    it is being tested. Your API keys are removed from its environment, but
