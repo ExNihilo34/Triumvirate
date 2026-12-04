@@ -143,7 +143,7 @@ Released agents go to the folder above Triumvirate (`C:\AI Agent\<Name>`), guide
 | `Triumvirate-verification-report.md` | An earlier draft of the same report, kept for the record. |
 | `Triumvirate-changes.patch` | The code changes from that verification, as one patch file, kept for reference. |
 | `verification-evidence/` | Results kept with that report: environment details, test results (JUnit XML) and file checksums. |
-| `.gitleaks.toml` · `.github/workflows/` | The automatic secret scan (blocks uploads that contain keys) and the test run on every change. |
+| `.gitleaks.toml` · `.github/workflows/` | The automatic secret scan, which checks every push and pull request and flags any key it finds so it can be removed and the key changed; and the tests, which run on Windows and Linux for every pull request and every push to main. |
 
 ### Inside `triumvirate/` (the program)
 
@@ -176,7 +176,7 @@ Generated code runs on your PC, as you. What Triumvirate guarantees: keys are st
 ## Development
 
 ```
-python -m pytest -q          # 214 cases; 213 passed + 1 platform skip, offline (simulated models)
+python -m pytest             # 239 cases; 238 passed + 1 platform skip, offline (simulated models)
 ```
 
 
