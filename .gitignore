@@ -1,9 +1,14 @@
 .env
 .venv/
+venv/
 runs/
 memory/
 __pycache__/
 *.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
 
 # Secrets and personal data (never upload)
 .env.*
