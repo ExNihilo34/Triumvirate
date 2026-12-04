@@ -82,3 +82,23 @@ def test_attachment_set_views_and_copy(tmp_path):
     assert s.base is None
     s.remove(0)
     assert len(s.items) == 2
+
+
+def test_reference_only_choice_survives_a_saved_spec(tmp_path):
+    # "/base none" (reference only) must still hold when the build starts later from the saved spec.
+    s = AttachmentSet()
+    s.add(_agent(tmp_path))
+    assert s.base_index == 0
+    s.set_base(None)
+    restored = AttachmentSet.from_state(s.to_state())
+    assert restored.base is None and restored.base_index is None
+    assert "my_agent/core.py" in restored.reference_text()  # reference code stays in the context
+    # A base that can no longer be loaded is reported, and no other agent silently takes its place.
+    other = tmp_path / "other"
+    other.mkdir()
+    script = other / "bot.py"
+    script.write_text("def main():\n    pass\n\nif __name__ == '__main__':\n    main()\n")
+    state = {"paths": [str(tmp_path / "missing_agent"), str(script)], "base_index": 0}
+    restored = AttachmentSet.from_state(state)
+    assert restored.base is None and len(restored.items) == 1
+    assert any("could not be loaded" in d for d in restored.dropped)
