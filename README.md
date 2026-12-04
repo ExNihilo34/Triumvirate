@@ -104,7 +104,6 @@ Triumvirate/
   .env                      your API keys (create from .env.example)
   triumvirate/              the program (prompts/ holds the role prompts; webui/ the web interface)
   docs/                     upgrade specifications (v1.2.0)
-  backups/                  compressed copies of previous versions (the installer puts them here)
   tests/                    Triumvirate's own test suite (offline)
   benchmarks/               specs used by `improve auto`
   council/                  the advisory council review of v1.0 (start with RECOMMENDATION.md)
