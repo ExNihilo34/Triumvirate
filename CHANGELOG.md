@@ -18,6 +18,26 @@
   looked for one folder too high.
 - Fix: `install_claude_code.bat` and `check_claude_code.bat` create `..\Triumvirate_runs` before writing their log, so
   the installer also works before setup has run.
+- Fix: keys kept in settings files are now redacted before anything is sent to the model vendors, whether the file is
+  attached or comes from an agent being upgraded. This covers settings written as JSON (`"api_key": "..."`), YAML
+  (`broker_api_key: ...`, also with Windows line endings), TOML, INI files (`api_key = ...`), Python dictionaries and
+  typed Python constants (`API_KEY: str = "..."`), setting names with a prefix (`discord_token`, `broker_api_key`),
+  Discord bot tokens and private-key blocks (as in a Google service-account file). A setting's value is redacted when
+  it has 16 or more letters and digits; one written without quotes must mix letters and digits, so names in code
+  (`"max_tokens": settings.max_output_tokens`) still reach the models unchanged. Files named `client_secret*.json`,
+  `api_keys.json` (or `.yaml`, `.txt` ...), `.envrc` and `id_ecdsa` are now treated as secret files and never read.
+  The README, SECURITY.md and user guide now say plainly what is redacted and that it is a safety net, not a
+  guarantee: a short password, or one with symbols such as `!` or `&`, is not caught.
+- Fix: an agent that lists no third-party packages is now also tested in its own clean environment with only pytest,
+  as its `setup_and_test.bat` will do. Before, its tests ran inside Triumvirate's own environment, so a package the
+  agent used but forgot to list (for example `requests` or `anthropic`) passed the build and then failed on the
+  first run of `setup_and_test.bat`. Like builds that list packages, such builds (the simulated demo included) now
+  need internet access to install pytest. `triumvirate backtest` and the measurement of the old version in an upgrade
+  use the same clean environment, so an existing agent that forgot to list a package now shows it there: its tests
+  fail on the missing package.
+- Fix: when pytest or the agent's packages cannot be installed because the internet, a proxy or a firewall is in the
+  way, a build now stops at once with a plain message to check the connection and resume, instead of handing pip's
+  output to the models' fix rounds, which cannot fix it and cost money in a real build.
 - Changed: Triumvirate runs from its downloaded folder; `pip install .` is not supported, and the `triumvirate`
   command entry that could never find its settings was removed (`python -m triumvirate` is unchanged).
 - The help for `doctor --ping` gives the real cost: one tiny call to each configured model, a few cents in total.

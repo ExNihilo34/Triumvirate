@@ -7,9 +7,9 @@ What the sandbox does and does not protect (the honest version):
   * A comment-only `.env` file is placed in the workspace root so that the usual "load .env"
     helpers (python-dotenv and hand-written loaders), which search parent folders, stop there
     instead of reaching the real `.env`. Run folders are also kept outside the Triumvirate folder.
-  * Each project with third-party dependencies gets its own clean virtual environment (no
-    system packages) with pytest installed, the same environment its own setup_and_test.bat
-    builds later.
+  * Each project gets its own clean virtual environment (no system packages) with its
+    requirements and pytest installed, the same environment its own setup_and_test.bat builds
+    later - also when it lists no requirements, so a package it forgot to list fails here.
   * Every command has a timeout, and on timeout the whole process tree is terminated.
   * Optional network refusal: when enabled, a `sitecustomize` module refuses non-loopback
     connections from tests and backtests (or logs them in audit mode).
@@ -40,6 +40,13 @@ SAFE_ENV_KEYS = {
     "HTTP_PROXY", "NO_PROXY", "https_proxy", "http_proxy", "no_proxy", "PIP_CERT",
 }
 SECRET_PATTERN = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|WEBHOOK)", re.I)
+# pip output that means the package index could not be reached (no internet, a proxy or a firewall), as opposed to a
+# requirement the agent got wrong
+PIP_NETWORK_TROUBLE = re.compile(
+    r"NewConnectionError|Failed to establish a new connection|connection broken by|Temporary failure in name "
+    r"resolution|Name or service not known|getaddrinfo failed|nodename nor servname|Network is unreachable|"
+    r"Connection refused|ConnectTimeoutError|ReadTimeoutError|Read timed out|ProxyError|SSLError|"
+    r"CERTIFICATE_VERIFY_FAILED|Could not fetch URL", re.I)
 
 SENTINEL_ENV = ("# Placed by Triumvirate. This empty .env stops '.env' loaders from searching parent\n"
                 "# folders during tests. Real settings for a released agent go in that agent's own .env.\n")
@@ -282,17 +289,30 @@ class Sandbox:
         except Exception:  # noqa: BLE001
             return "pytest>=8.0"
 
-    def ensure_env(self) -> CommandResult:
-        """Install requirements.txt plus pytest into a dedicated, clean venv (skipped when there are
-        no third-party dependencies: then Triumvirate's own interpreter, which has pytest, is used)."""
+    def requirements(self) -> list[str]:
+        """The packages the project's requirements.txt lists (none when it is missing or holds only comments)."""
         req = self.project_dir / "requirements.txt"
-        reqs = []
-        if req.exists():
-            reqs = [ln.strip() for ln in req.read_text(encoding="utf-8").splitlines()
-                    if ln.strip() and not ln.strip().startswith("#")]
-        if not reqs:
-            self._python = Path(sys.executable)
-            return CommandResult(0, "no third-party dependencies")
+        if not req.exists():
+            return []
+        return [ln.strip() for ln in req.read_text(encoding="utf-8").splitlines()
+                if ln.strip() and not ln.strip().startswith("#")]
+
+    def install_failed_outside_the_project(self, res: CommandResult) -> bool:
+        """True when a failed ensure_env() is a problem of this PC or its connection, which no change to the
+        agent can fix: the venv could not be made, pytest alone could not be installed (the project lists no
+        requirements), or pip could not reach the package index."""
+        if res.ok:
+            return False
+        return (res.output.startswith("could not create virtual environment") or not self.requirements()
+                or bool(PIP_NETWORK_TROUBLE.search(res.output)))
+
+    def ensure_env(self) -> CommandResult:
+        """Install requirements.txt (if it lists anything) plus pytest into a dedicated, clean venv. A project
+        with no third-party dependencies gets one too, with only pytest, so a package its code imports but
+        requirements.txt forgot fails here, as it would in the released agent's setup_and_test.bat, instead of
+        passing on the packages Triumvirate itself has installed."""
+        req = self.project_dir / "requirements.txt"
+        reqs = self.requirements()
         pytest_req = self._pytest_requirement()
         digest = hashlib.sha256("\n".join(sorted(reqs + [pytest_req, str(self.system_site_packages)]))
                                 .encode()).hexdigest()[:16]
@@ -307,8 +327,10 @@ class Sandbox:
                                 clear=True).create(self.env_dir)
             except Exception as exc:  # noqa: BLE001
                 return CommandResult(1, f"could not create virtual environment: {exc}")
-        res = self.run([str(py), "-m", "pip", "install", "--disable-pip-version-check", "-q",
-                        "-r", str(req), pytest_req], timeout=self.pip_timeout, network="allow")
+        pip_args = [str(py), "-m", "pip", "install", "--disable-pip-version-check", "-q"]
+        if reqs:
+            pip_args += ["-r", str(req)]
+        res = self.run(pip_args + [pytest_req], timeout=self.pip_timeout, network="allow")
         if res.ok:
             check = self.run([str(py), "-c", "import pytest; print(pytest.__version__)"], timeout=120)
             if not check.ok:
