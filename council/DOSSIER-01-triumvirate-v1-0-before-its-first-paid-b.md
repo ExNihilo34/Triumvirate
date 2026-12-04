@@ -34,9 +34,8 @@ Options can be combined (e.g. B + D). Members may propose others.
 ## 2. Domain
 
 - **User:** one non-programmer on a Windows 11 PC in the US; files under `C:\AI Agent\` (path contains a space).
-  Stated projects to build or improve with Triumvirate: a travel companion (Discord bot + phone GPS), a grocery
-  agent ordering from Costco via Uber Eats with Discord approval, and a crypto-trading agent (already live on
-  Robinhood with funds the owner treats as an acceptable loss).
+  Stated projects to build or improve with Triumvirate: a travel companion, a grocery-ordering agent, and a
+  trading agent that handles real money.
 - **What Triumvirate does:** a planning conversation (three models advise, one synthesizes), a written spec
   approved by the owner with a cost estimate, then a seven-stage pipeline: 0 contract (GPT writes acceptance and
   hidden held-out tests; Gemini checks coverage; tests locked), 1 build (Claude), 2 review (Gemini),

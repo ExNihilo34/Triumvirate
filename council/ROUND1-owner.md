@@ -20,7 +20,7 @@ I am the person who double-clicks the .bat files, pays every bill and gets the e
 
 5. **Predictable cost is my first priority, and the one number that would calibrate my trust is missing.** The release screen and `docs\COST_REPORT.txt` give the actual total by stage and model, but never say "estimated $0.92, actual $X". After the first real build I would have to scroll back to compare. The estimate screen also does not say what the dossier admits (E1): that it has never been checked against a real build. I want one honest line in each place.
 
-6. **What I gain from B + D:** every stop I am likely to meet in the first weeks becomes something I can act on from the screen; the first paid build is a known-size, no-secrets, no-network agent under a $3 cap that exercises all eight models, the Windows .bat files and the estimate; and my real agents (travel companion first, grocery second, crypto last) start only after I have seen one real cost figure next to one real estimate. What I lose: a few hours of assistant time and one or two days. I accept that trade.
+6. **What I gain from B + D:** every stop I am likely to meet in the first weeks becomes something I can act on from the screen; the first paid build is a known-size, no-secrets, no-network agent under a $3 cap that exercises all eight models, the Windows .bat files and the estimate; and my real agents (travel companion first, grocery second, trading last) start only after I have seen one real cost figure next to one real estimate. What I lose: a few hours of assistant time and one or two days. I accept that trade.
 
 ## 2. Where the dossier is wrong, incomplete or mis-posed
 
@@ -109,7 +109,7 @@ I am the person who double-clicks the .bat files, pays every bill and gets the e
 
 **Risks I will accept explicitly, and want told to me in the guide's "Honest limitations" and once on screen before the first real build:** the estimate is uncalibrated and the real bound is the $15 run cap and $77 weekly ceiling; generated code and attached agents' old tests run on my PC with network access, so any credentials file inside an agent folder I attach is reachable, and I will move the trading agent's credentials out of its folder before I ever attach it; quality escalations will need my assistant; Windows behaviour is untested until I run setup.
 
-**Red lines:** I will not run a first paid build that one of my real agents depends on until the all-model ping passes. I will not accept any change that makes me edit code to run or resume a build. I will not attach the live trading agent until the champion measurement either runs with its credentials unreachable or asks me first. I will not accept a release screen that hides the gap between estimate and actual.
+**Red lines:** I will not run a first paid build that one of my real agents depends on until the all-model ping passes. I will not accept any change that makes me edit code to run or resume a build. I will not attach the trading agent until the champion measurement either runs with its credentials unreachable or asks me first. I will not accept a release screen that hides the gap between estimate and actual.
 
 ## 7. One line
 
