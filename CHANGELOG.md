@@ -24,7 +24,8 @@
 - The one-time notice before the first paid build and the user guide are now written for any user, not for one PC
   and its agents. Users who already accepted the notice are not asked again.
 - User guide: the default run cap is $20 (as in the settings), the planning-conversation cost and the weekly table
-  match the version 1.2 models, and the backups/rollback note that only applied to one PC is gone.
+  match the version 1.2 models, the build costs use Gemini 4 Argon's current price (in effect since November 30,
+  2026), and the backups/rollback note that only applied to one PC is gone.
 - README: the secret scan is described as what it does (it checks every push and pull request and flags any key it
   finds), the test count is current, and the version 1.1.1 verification report is marked as a historical record.
 - SECURITY.md: if the "Report a vulnerability" button is not shown, open an issue that only asks for a private

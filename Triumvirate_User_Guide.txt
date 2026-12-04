@@ -186,22 +186,27 @@ REAL BUILD, THE MODEL IS UNCALIBRATED: nobody has yet compared it with a
 real bill. After each real build Triumvirate records estimate-versus-actual
 and shows you, on every later estimate screen, how far off it has been. The
 only enforced number is the run budget cap ($20 per build by default).
+The build figures below use the prices in the settings as of December 2026
+(Gemini 4 Argon at $4.00 / $20.00); every estimate screen uses the prices
+that apply on the day.
 
   Planning conversation        about $0.15-0.20 per message on average
                                typical 15-message conversation: $2.50-3.00
+                               (measured before Gemini 4 Argon's price
+                               rose on Nov 30, 2026; a little more now)
   Reading attached files       up to about $0.10 per set of attachments
-  Building a small agent       expected ~$1.10   (model range $0.70-2.10)
+  Building a small agent       expected ~$1.30   (model range $0.80-2.65)
     (a few functions, ~8 files)
-  Building a medium agent      expected ~$1.35   (model range $0.95-2.45)
+  Building a medium agent      expected ~$1.55   (model range $1.05-3.05)
     (with a backtest, ~10 files)
-  Building a large agent       expected ~$2.50   (model range $1.80-4.50)
+  Building a large agent       expected ~$2.70   (model range $1.90-5.00)
     (spends money / trades, ~23 files, backtest)
   Re-checking an agent         $0.00 (backtest runs on your PC, no AI)
   check_setup.bat (ping)       about $0.02-0.10 (eight tiny calls)
   Self-improvement benchmark   capped at $20 per session by default
     (improve auto)             (builds 2 test agents with 4 setups) - rare
 
-  Typical total per new agent, conversation included: about $3.50-5.50.
+  Typical total per new agent, conversation included: about $4.00-6.00.
   Hard ceiling per build: $20 (the run budget; you can change it).
 
 WEEKLY SPENDING BY MODEL (Triumvirate's own limits, enforced)
@@ -214,7 +219,7 @@ default weekly limit for each model:
   claude-opus-5-5    advice, replies, spec, code      $0.84         $25.00
   claude-sonnet-5-5  fixes review findings            $0.13         $10.00
   gpt-5.6-terra      writes tests, debugs             $0.24         $10.00
-  gemini-4-argon     advice, reviews and checks       $0.17         $10.00
+  gemini-4-argon     advice, reviews and checks       $0.34         $10.00
   gemini-3.8-flash   spec check, coverage, files      $0.01          $3.00
   gpt-5.6-luna       feasibility check                $0.00          $3.00
   gpt-5.6-sol        advice, hard debugging           $0.00         $15.00
