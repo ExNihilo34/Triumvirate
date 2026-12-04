@@ -7,6 +7,8 @@
 - Benchmarks fall back to the ones shipped with the code when the settings home has none.
 - Safer redaction: every secret-looking setting in the environment (names with KEY, TOKEN, SECRET, PASSWORD or
   WEBHOOK) is now scrubbed from text before it is sent to a model, not only the three model keys.
+- Fix: `doctor --mock` no longer reports Claude Code as missing. Practice (mock) runs never call it, the same as the
+  API keys.
 - Fix: **Claude Code answers that ran past the output cap** were passed on as if whole, although they held only the
   last piece. An answer that took more than one turn is now reported as cut off, so the Router asks again with a
   larger cap or stops with a plain "cut off" message.

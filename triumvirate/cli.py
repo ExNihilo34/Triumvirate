@@ -497,9 +497,12 @@ def cmd_doctor(cfg: Config, args, ui: ConsoleUI) -> int:
     cc = claude_code_settings(cfg)
     if cc["enabled"]:
         exe = find_executable(cc["executable"] or None)
-        ui.say(f"  {'ok     ' if exe else 'MISSING'} Claude Code (Claude plan) for the Anthropic roles: "
-               f"{exe or 'claude program not found - install Claude Code and sign in with /login'}")
-        problems += 0 if exe else 1
+        if args.mock and not exe:
+            ui.say("  -       Claude Code (Claude plan): not found (not needed in mock mode)")
+        else:
+            ui.say(f"  {'ok     ' if exe else 'MISSING'} Claude Code (Claude plan) for the Anthropic roles: "
+                   f"{exe or 'claude program not found - install Claude Code and sign in with /login'}")
+            problems += 0 if exe else 1
     else:
         ui.say("  -       Claude Code (Claude plan): off - Anthropic roles use ANTHROPIC_API_KEY "
                "([claude_code] enabled = true switches it on)")
