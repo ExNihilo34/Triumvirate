@@ -66,3 +66,17 @@ def test_preattached_files_are_analysed_once(cfg, tmp_path):
     council.run()
     analyst_calls = [c for c in council.router.ledger.calls() if c.role == "attachment_analyst"]
     assert len(analyst_calls) == 1
+
+
+def test_tier_answer_matches_whole_words_and_respects_none(cfg, tmp_path):
+    cases = {
+        "none - it only reads stock fundamentals and sorts them in order": 0,
+        "no, it just summarizes postgres tables": 0,
+        "it reads my repayment schedule": 0,
+        "money, it trades": 2,
+        "it sends emails": 1,
+    }
+    for i, (answer, tier) in enumerate(cases.items()):
+        council, _ = _council(cfg, tmp_path / str(i), ["I need a word counter", "/done", answer, "n"])
+        result = council.run()
+        assert result.spec.side_effect_tier == tier, answer

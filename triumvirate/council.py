@@ -511,9 +511,15 @@ class Council:
         answer = self.ui.ask("\n" + TIER_QUESTION + "\n> ").strip().lower()
         proposed = int(spec.side_effect_tier)
         wanted = proposed
-        if any(w in answer for w in ("money", "order", "trade", "fund", "pay", "both", "buy", "sell")):
+        # An answer that starts with "none"/"no" keeps the proposed tier; otherwise match whole words
+        # only, so "fundamentals", "in order", "repayment" or "postgres" do not raise the tier.
+        first = (re.split(r"[\s,.;:!-]+", answer, maxsplit=1) or [""])[0]
+        if first in {"none", "no", "n", "nothing"}:
+            wanted = proposed
+        elif re.search(r"\b(money|orders?|trad(?:e|es|ing)|funds?|pay(?:s|ing|ments?)?|both|"
+                       r"buy(?:s|ing)?|sell(?:s|ing)?)\b", answer):
             wanted = 2
-        elif any(w in answer for w in ("message", "email", "post", "send", "yes")):
+        elif re.search(r"\b(messag(?:e|es|ing)|emails?|emailing|posts?|posting|send(?:s|ing)?|yes)\b", answer):
             wanted = max(1, proposed)
         if wanted > proposed:
             spec.side_effect_tier = wanted
