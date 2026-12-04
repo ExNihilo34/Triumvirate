@@ -10,3 +10,5 @@ Agents are generated code. Read the user guide's safety section before giving an
 
 ## Reporting a problem
 Please report security issues privately through this repository's **Security** tab ("Report a vulnerability") rather than in a public issue.
+
+If you do not see that button, open a GitHub issue that only asks for a private way to get in touch. Do not include any details of the problem in the issue.
