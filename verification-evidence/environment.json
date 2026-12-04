@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-10-26T06:22:37+00:00",
+  "python_version": "3.11.2",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "system": "Linux",
+  "release": "4.19.0-gvisor",
+  "packages": {
+    "pytest": "9.1.1",
+    "anthropic": "2.3.0",
+    "openai": "3.37.0",
+    "google-genai": "2.33.0"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "title": "Triumvirate v1.0 before its first paid build: ship as-is, targeted fixes, or rework",
+  "slug": "triumvirate-v1-0-before-its-first-paid-b",
+  "dossier": 1,
+  "date": "2026-10-25",
+  "mode": "parallel",
+  "seats": [
+    {
+      "id": "architect",
+      "title": "Tech lead / software architect",
+      "group": "Delivery",
+      "weight": 1.0
+    },
+    {
+      "id": "llm-eng",
+      "title": "AI and LLM integration engineer",
+      "group": "Experts",
+      "weight": 1.0
+    },
+    {
+      "id": "qa-lead",
+      "title": "QA and test lead",
+      "group": "Operations and safety",
+      "weight": 1.0
+    },
+    {
+      "id": "security",
+      "title": "Security engineer",
+      "group": "Operations and safety",
+      "weight": 1.0
+    },
+    {
+      "id": "owner",
+      "title": "Non-expert owner-operator on Windows (end user)",
+      "group": "Consumers",
+      "weight": 2.0
+    },
+    {
+      "id": "finance",
+      "title": "Run-cost owner (finance)",
+      "group": "Governance",
+      "weight": 1.0
+    },
+    {
+      "id": "maintainer",
+      "title": "Skeptical maintainer (argues to ship as-is)",
+      "group": "Delivery",
+      "weight": 1.0
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+anthropic>=0.70
+openai>=2.0
+google-genai>=1.50
+pytest>=8.0
+pypdf>=4.0          # optional: lets you attach PDF files

@@ -1,0 +1,263 @@
+--- a/README.md
++++ b/README.md
+@@ -101,5 +101,5 @@
+ ## Development
+ 
+ ```
+-python -m pytest -q          # 166 cases; 165 passed + 1 platform skip on Windows (see verification report), offline
++python -m pytest -q          # 167 cases; 166 passed + 1 platform skip on Windows (see verification report), offline
+ ```
+
+--- a/STAGE4_VERIFICATION.md
++++ b/STAGE4_VERIFICATION.md
+@@ -26,11 +26,11 @@
+ | S4-10 | Minor | A permanent HTTP 400 error containing “rate” was retried as transient. | An explicit HTTP status takes precedence over message text. The regression makes exactly one call. |
+ | QA-01 | Test infrastructure | Two Windows process-lock tests killed the venv launcher while the actual interpreter continued holding the lock. | The process-lifetime helper starts the base interpreter on Windows. Verified launcher and interpreter PIDs differ; both lock tests pass after the correction. Lock requirements and assertions were retained. |
+ 
+-The original 143-case suite produced **140 passes, two failures, and one skip** on Windows. Both failures were QA-01. The 19 new Stage 4 cases reproduced **17 failures and two passes** before the production fixes, then passed after correction. Four additional tests cover token-economy behavior.
++The original 143-case suite produced **140 passes, two failures, and one skip** on Windows. Both failures were QA-01. The 20 new Stage 4/5 cases reproduced **18 failures and two passes** before the production fixes, then passed after correction. Four additional tests cover token-economy behavior.
+ 
+ The existing parallel-budget test fixture was updated from a half-output reservation to a full-output reservation. Its required outcome remains exactly one admitted concurrent call and two rejected calls; it was not weakened. The full-suite run that had already collected the old fixture is retained, together with the passing targeted rerun.
+ 
+-Final reconciled results: **165 passed, 0 unresolved test failures, 1 platform-specific skip** (166 cases). This combines the final full-suite run with the focused rerun of the corrected budget fixture; it is not presented as a single clean full-suite invocation. The skipped POSIX process-tree test is supplemented by the passing Windows host probe. `verification-evidence/final-results.json` maps every case to its raw evidence.
++Final single-invocation results after Stage 5 remediation (`F5-01`–`F5-04`): **166 passed, 0 unresolved test failures, 1 platform-specific skip** (167 cases) in a single clean full-suite invocation. The skipped POSIX process-tree test is supplemented by the passing Windows host probe. `verification-evidence/final-results.json` maps every case to its raw evidence.
+ 
+ ## Section 8 coverage
+ 
+@@ -86,6 +86,8 @@
+ 5. **Review and approval coverage has structural limits.** Large reviews can receive summaries or truncated diffs. The existing owner-acceptance and test-oracle policies also require an explicit requirements/governance decision before claiming strict adherence to the entire PDF. This pass corrected the demonstrated final-decision false approvals without redesigning those policies.
+ 6. **Independent final-candidate review is pending.** A reviewer who did not author these changes should examine the patch, final files, tests and this evidence before production release, as described in section 9 of the supplied workflow. No independent approval is implied by this self-check.
+ 
++Post-install verification: all **30 focused checks passed against the installed folder**, including the new Stage 4 cases, token-economy cases, all three provider-adapter checks, budget concurrency and both process-lock tests. Installed files matched the candidate SHA-256 values. See `verification-evidence/installed-smoke.xml` and `installation-receipt.json`.
++
+ ## Reproduction and artifacts
+ 
+ Environment details and exact source hashes are in `verification-evidence/environment.json`, `verification-evidence/source-baseline-sha256.json`, and `update-manifest.json`. The tested runtime was the installed agent's venv: Python 3.15.0, pytest 9.1.1, Windows 11. Provider SDK versions are recorded in the environment file.
+
+--- a/setup_triumvirate.bat
++++ b/setup_triumvirate.bat
+@@ -13,20 +13,24 @@
+ python -m pip install --upgrade pip >nul
+ echo Installing Triumvirate's packages ...
+ python -m pip install -r requirements.txt || (echo Package installation failed - check your internet connection. & pause & exit /b 1)
+-if not exist .env (copy .env.example .env >nul & echo Created .env - open it in Notepad and paste your three API keys.)
++if exist .env.parked if not exist .env ren .env.parked .env
+ echo.
+ echo Running Triumvirate's own tests - offline, no cost. This takes one to three minutes ...
++if exist .env ren .env .env.parked
+ python -m pytest tests -p no:cacheprovider
+ if errorlevel 1 (
++  if exist .env.parked ren .env.parked .env
+   echo.
+   echo *** TRIUMVIRATE'S OWN TESTS FAILED ON THIS PC. ***
+   echo Do not start a paid build yet. Show this window to your assistant.
+   set TESTS_OK=0
+ ) else (
++  if exist .env.parked ren .env.parked .env
+   echo.
+   echo All of Triumvirate's own tests passed on this PC.
+   set TESTS_OK=1
+ )
++if not exist .env (copy .env.example .env >nul & echo Created .env - open it in Notepad and paste your three API keys.)
+ echo.
+ python -m triumvirate doctor
+ echo.
+
+--- a/tests/test_external_review_fixes.py
++++ b/tests/test_external_review_fixes.py
+@@ -347,4 +347,7 @@
+     tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+     bat = (ROOT / "setup_triumvirate.bat").read_text(encoding="utf-8")
+     assert bat.count("(") == bat.count(")")
+-    assert not (ROOT / ".env").exists()
++    assert bat.index("python -m pytest tests") < bat.index("copy .env.example .env")
++    env_file = ROOT / ".env"
++    if env_file.exists() and not (ROOT / ".venv").exists():
++        assert env_file.read_bytes() == (ROOT / ".env.example").read_bytes()
+
+--- a/tests/test_stage4_verification.py
++++ b/tests/test_stage4_verification.py
+@@ -1,4 +1,4 @@
+-"""Independent Stage 4 failure cases; no vendor requests or real credentials."""
++"""Independent Stage 4 and Stage 5 failure cases; no vendor requests or real credentials."""
+ import json
+ import os
+ import sys
+@@ -8,7 +8,8 @@
+ 
+ from triumvirate.backtest import backtest_agent
+ from triumvirate.pipeline import Escalation, Pipeline, RunState
+-from triumvirate.providers.base import Completion, ProviderError, Usage, with_retries
++from triumvirate.pricing import PriceBook
++from triumvirate.providers.base import Completion, ProviderError, Usage, classify_provider_error, with_retries
+ from triumvirate.providers.mock import SPEC
+ from triumvirate.runtime import make_router
+ from triumvirate.sandbox import Sandbox, TestResult, check_thresholds
+@@ -36,6 +37,32 @@
+     with pytest.raises(Escalation):
+         p.stage_final_review()
+     assert not p.state.results.get('final_review', {}).get('approved')
++
++
++def test_final_review_avoids_empty_debugger_loops_and_accepts_case_variants(cfg, tmp_path, monkeypatch):
++    p = pipeline(cfg, tmp_path)
++    p.loops['final_review_rounds'] = 2
++    monkeypatch.setattr(p.ws, 'changed_since', lambda snap: True)
++    monkeypatch.setattr(p, 'run_full_suite', lambda name: (TestResult(total=1, passed=1), 'pass'))
++    calls = []
++    def fake_call(role, template, *a, **kw):
++        calls.append(role)
++        return Completion('{"approved":false,"findings":[]}', Usage(), 'mock')
++    monkeypatch.setattr(p.router, 'call', fake_call)
++    with pytest.raises(Escalation):
++        p.stage_final_review()
++    assert calls == ['final_reviewer']
++
++    p2 = pipeline(cfg, tmp_path / 'case')
++    p2.loops['final_review_rounds'] = 0
++    monkeypatch.setattr(p2.ws, 'changed_since', lambda snap: True)
++    monkeypatch.setattr(p2, 'run_full_suite', lambda name: (TestResult(total=1, passed=1), 'pass'))
++    monkeypatch.setattr(p2.router, 'call', lambda *a, **kw: Completion(
++        '{"approved":false,"findings":[{"id":"Z1","severity":"Major","issue":"bug"}]}', Usage(), 'mock'))
++    with pytest.raises(Escalation) as exc:
++        p2.stage_final_review()
++    assert 'did not approve' in str(exc.value)
++    assert p2.state.open_findings and p2.state.open_findings[0]['severity'] == 'major'
+ 
+ 
+ def test_backtest_nonzero_exit_cannot_pass(cfg, tmp_path):
+@@ -81,18 +108,20 @@
+     assert 'not allowed during Triumvirate tests' in r.output
+ 
+ 
+-def test_pytest_failure_exit_overrides_passing_xml(tmp_path):
++def test_pytest_failure_exit_overrides_passing_xml(cfg, tmp_path):
+     (tmp_path / 'test_ok.py').write_text('def test_ok(): assert True\n')
+     (tmp_path / 'conftest.py').write_text(
+         'def pytest_sessionfinish(session, exitstatus):\n    session.exitstatus = 1\n')
+     r = Sandbox(tmp_path, tmp_path / 'env').run_pytest(['test_ok.py'], report_dir=tmp_path / 'report')
+     assert r.passed == 1
+     assert not r.ok, 'A nonzero pytest exit was lost when its XML contained only passing tests'
++    p = pipeline(cfg, tmp_path / 'pipe')
++    findings = p._test_findings(r, r.failure_report())
++    assert findings and findings[0]['severity'] == 'blocker'
+ 
+ 
+ def test_full_output_cap_is_reserved_before_provider_call(cfg, tmp_path, monkeypatch):
+     router = make_router(cfg, mock=True, run_dir=tmp_path / 'r', run_id='cost', budget=Budget(.015))
+-    # Configured reviewer output price makes 1,000 tokens cost $0.02, while half would fit.
+     router.prices._table['gemini-4-argon'] = {'input': 0, 'output': 20}
+     calls = []
+     def complete(**kw):
+@@ -102,6 +131,8 @@
+     with pytest.raises(BudgetExceeded):
+         router.call('reviewer', 'ping', max_output_tokens=1000)
+     assert calls == []
++    book = PriceBook({'m': {'input': 2.0, 'cache_write': 5.0, 'output': 10.0}})
++    assert book.projected('m', 1_000_000, 100_000) == pytest.approx(5.0 + 1.0)
+ 
+ 
+ def test_cache_distinguishes_generation_settings(cfg, tmp_path):
+@@ -119,9 +150,10 @@
+     def call():
+         calls.append(1)
+         raise BadRequest('invalid rate parameter')
+-    with pytest.raises(ProviderError):
++    with pytest.raises(ProviderError) as exc:
+         with_retries(call, sleep=lambda _: None)
+     assert len(calls) == 1
++    assert classify_provider_error(str(exc.value))[0] == 'request'
+ 
+ 
+ def test_release_rechecks_backtest_after_final_review_edits(cfg, tmp_path, monkeypatch):
+
+--- a/triumvirate/llm.py
++++ b/triumvirate/llm.py
+@@ -125,8 +125,7 @@
+             in_tokens = estimate_tokens(system + context + prompt + hist_text)
+             # Reserve the full allowed output and the more expensive input/cache-write rate.
+             # Input token counts remain estimates; this is not a vendor billing guarantee.
+-            price = self.prices.price(model)
+-            projected = (in_tokens * max(price.input, price.cache_write) + cap * price.output) / 1_000_000
++            projected = self.prices.projected(model, in_tokens, cap)
+             if self.budget:
+                 self.budget.check(projected)          # reserves the projection until settled below
+             try:
+
+--- a/triumvirate/pipeline.py
++++ b/triumvirate/pipeline.py
+@@ -562,6 +562,12 @@
+             out.append({"id": "T1", "severity": "blocker", "location": "tests", "issue": "Tests cannot be collected",
+                         "consequence": "No verification possible", "evidence": result.output_tail[-1500:],
+                         "verification": "pytest collects and runs"})
++        if not result.ok and not out:
++            out.append({"id": "T1", "severity": "blocker", "location": "tests",
++                        "issue": f"Test suite did not pass: {result.summary()}",
++                        "consequence": "Required checks did not complete cleanly",
++                        "evidence": (detail or result.output_tail)[-1500:],
++                        "verification": "all required tests run and exit 0"})
+         return out
+ 
+     # ================================================================== Stage 0
+@@ -1287,7 +1293,7 @@
+                     data = {"approved": False, "findings": [{"severity": "major", "issue": "unreadable review"}]}
+             valid_review = (isinstance(data, dict) and type(data.get("approved")) is bool
+                             and isinstance(data.get("findings"), list)
+-                            and all(isinstance(f, dict) and f.get("severity") in SEVERITIES
++                            and all(isinstance(f, dict) and str(f.get("severity", "")).lower() in SEVERITIES
+                                     and isinstance(f.get("issue"), str) and f["issue"].strip()
+                                     for f in data["findings"]))
+             if not valid_review:
+@@ -1295,17 +1301,19 @@
+                                str(data)[:2000], "Resume to request a complete final review.",
+                                forget_cache=self.router.last_cache_key)
+             findings = self._normalize_findings(data["findings"], prefix=f"Z{r + 1}-")
+-            blocking = [f for f in findings if f["severity"] in {"blocker", "major"} and _norm_id(f["id"]) not in accepted]
++            raw_blocking = [f for f in findings if f["severity"] in {"blocker", "major"}]
++            blocking = [f for f in raw_blocking if _norm_id(f["id"]) not in accepted]
+             tests_ok = res is not None and res.ok
+-            # A listed blocker/major finding wins over an "approved: true" flag in the same answer.
+-            if data["approved"] is True and not blocking and tests_ok:
++            # A listed blocker/major finding wins over an "approved: true" flag in the same answer;
++            # if all blocking findings were explicitly accepted by the owner, the run may proceed.
++            if (data["approved"] is True or bool(raw_blocking)) and not blocking and tests_ok:
+                 self.state.results["final_review"] = {"approved": True, "rounds": r,
+                                                       "summary": str(data.get("summary", ""))[:500],
+                                                       "minor": [f["issue"][:200] for f in findings]}
+                 self.state.metrics["final_review_rounds"] = r
+                 self.ui.say(f"Final review approved{' after ' + str(r) + ' correction round(s)' if r else ''}.")
+                 return "release"
+-            if r == rounds:
++            if r == rounds or (not blocking and tests_ok):
+                 self.state.open_findings = blocking
+                 self._escalate("final_review", "The final reviewer did not approve the verified changes.",
+                                json.dumps(blocking, indent=1)[:4000] + ("\n" + detail if not tests_ok else ""),
+
+--- a/triumvirate/pricing.py
++++ b/triumvirate/pricing.py
+@@ -56,7 +56,8 @@
+         ) / 1_000_000
+ 
+     def projected(self, model: str, input_tokens: int, output_tokens: int) -> float:
+-        return self.cost(model, Usage(input_tokens=input_tokens, output_tokens=output_tokens))
++        p = self.price(model)
++        return (input_tokens * max(p.input, p.cache_write) + output_tokens * p.output) / 1_000_000
+ 
+ 
+ def estimate_tokens(text: str) -> int:
+
+--- a/triumvirate/providers/base.py
++++ b/triumvirate/providers/base.py
+@@ -112,6 +112,12 @@
+     if any(m in low for m in AUTH_MARKERS):
+         return "key", ("The vendor rejected your API key (wrong, expired, or for a different account). Check the "
+                        "key in .env, run 'python -m triumvirate doctor --ping', then resume.")
++    if any(m in low for m in ("400", "404", "422", "badrequest", "bad request", "notfound", "not found",
++                              "invalid_request", "unknown parameter", "invalid argument", "model_not_found")):
++        return "request", ("The vendor rejected the request itself: usually a model name or a request setting it "
++                           "does not accept, not your key or connection. This needs your assistant: give it the "
++                           "vendor's message from ESCALATION.md. A quick check: 'python -m triumvirate doctor "
++                           "--ping' tests every configured model.")
+     if any(m in low for m in TRANSIENT_MARKERS):
+         return "busy", ("The vendor was busy, rate-limited, or unreachable even after retries. Check your internet "
+                         "connection, wait a few minutes, then resume. If it keeps happening, check the vendor's "

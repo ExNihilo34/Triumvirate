@@ -1,0 +1,1019 @@
+{
+  "generated_at": "2026-10-26T06:22:37+00:00",
+  "command": "python -m pytest -o addopts= --junitxml=verification-evidence/junit-full-suite.xml tests --durations=15",
+  "single_clean_invocation": true,
+  "total_cases": 167,
+  "passed": 166,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 1,
+  "installed_smoke_with_env_present": {
+    "evidence": "verification-evidence/installed-smoke.xml",
+    "summary": "43 passed, 0 failed, 0 errors, 1 skipped",
+    "returncode": 0
+  },
+  "cases": [
+    {
+      "nodeid": "tests.test_attachments::test_secret_detection_and_redaction",
+      "status": "passed",
+      "duration_seconds": 0.0024,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_attachments::test_agent_folder_detected_without_secrets",
+      "status": "passed",
+      "duration_seconds": 0.0084,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_attachments::test_single_script_and_documents",
+      "status": "passed",
+      "duration_seconds": 0.0051,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_attachments::test_attachment_set_views_and_copy",
+      "status": "passed",
+      "duration_seconds": 0.0173,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_config_spec::test_default_config_loads_and_paths_resolve",
+      "status": "passed",
+      "duration_seconds": 0.0078,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_config_spec::test_independence_rule_enforced",
+      "status": "passed",
+      "duration_seconds": 0.0079,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_config_spec::test_unknown_model_needs_price",
+      "status": "passed",
+      "duration_seconds": 0.0069,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_config_spec::test_memory_overrides_applied",
+      "status": "passed",
+      "duration_seconds": 0.0167,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_config_spec::test_spec_from_dict_validates_and_sanitises",
+      "status": "passed",
+      "duration_seconds": 0.0012,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_config_spec::test_safety_requirements_by_tier",
+      "status": "passed",
+      "duration_seconds": 0.0006,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_config_spec::test_description_and_contract_render",
+      "status": "passed",
+      "duration_seconds": 0.0019,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_council::test_conversation_to_approved_spec",
+      "status": "passed",
+      "duration_seconds": 0.0847,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_council::test_decline_and_quit",
+      "status": "passed",
+      "duration_seconds": 0.033,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_council::test_attach_command_and_upgrade_version_bump",
+      "status": "passed",
+      "duration_seconds": 0.0358,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_council::test_attach_bad_path_is_reported",
+      "status": "passed",
+      "duration_seconds": 0.0063,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_council::test_version_tuple",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_council::test_preattached_files_are_analysed_once",
+      "status": "passed",
+      "duration_seconds": 0.0362,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_estimate_report::test_estimate_ordering_and_breakdown",
+      "status": "passed",
+      "duration_seconds": 0.0083,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_estimate_report::test_bigger_spec_costs_more",
+      "status": "passed",
+      "duration_seconds": 0.0105,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_estimate_report::test_estimate_report_includes_weekly_limits",
+      "status": "passed",
+      "duration_seconds": 0.008,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_estimate_report::test_weekly_table_flags_over_limit",
+      "status": "passed",
+      "duration_seconds": 0.006,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr3_class_based_locked_tests_are_matched",
+      "status": "passed",
+      "duration_seconds": 0.1818,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_test2_module_stem_collision_and_partial_parametrised_skip_are_caught",
+      "status": "passed",
+      "duration_seconds": 0.0006,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr2_oracle_cannot_rewrite_a_locked_test_it_judged_correct",
+      "status": "passed",
+      "duration_seconds": 3.2838,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr2_oracle_rejects_an_empty_or_broken_rewrite",
+      "status": "passed",
+      "duration_seconds": 3.3139,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr4_approved_flag_does_not_override_a_major_finding_and_owner_can_accept_it",
+      "status": "passed",
+      "duration_seconds": 5.7266,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr5_new_minor_finding_is_shown_to_the_remediator_before_being_deferred",
+      "status": "passed",
+      "duration_seconds": 4.8739,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr6_routing_stats_charge_each_role_its_own_spend",
+      "status": "passed",
+      "duration_seconds": 0.0016,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr6_pipeline_passes_ledger_costs_per_role",
+      "status": "passed",
+      "duration_seconds": 4.1222,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr7_bad_overrides_are_ignored_with_a_warning_and_rollback_works",
+      "status": "passed",
+      "duration_seconds": 0.0255,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr9_lock_is_an_os_lock_stale_files_are_harmless_and_two_takers_cannot_both_win",
+      "status": "passed",
+      "duration_seconds": 2.1389,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_seq1_champion_baseline_runs_under_the_guard_with_a_sentinel_env",
+      "status": "passed",
+      "duration_seconds": 4.7749,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_sec2_router_redaction_covers_webhooks_tokens_and_passwords",
+      "status": "passed",
+      "duration_seconds": 0.0006,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_maint2_failed_edit_pair_leaves_the_file_untouched",
+      "status": "passed",
+      "duration_seconds": 0.0032,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_reqgap1_released_setup_script_parks_the_env_file_during_tests",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_maint3_unit_tests_are_in_the_fallback_file_list",
+      "status": "passed",
+      "duration_seconds": 4.4507,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_maint4_memory_files_are_written_atomically",
+      "status": "passed",
+      "duration_seconds": 0.0025,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_external_review_fixes::test_corr1_launcher_and_pyproject_are_well_formed",
+      "status": "passed",
+      "duration_seconds": 0.0011,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_guides_cli_improve::test_env_scan_and_required_keys",
+      "status": "passed",
+      "duration_seconds": 0.0025,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_guides_cli_improve::test_startup_dry_run_for_side_effects",
+      "status": "passed",
+      "duration_seconds": 0.0031,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_guides_cli_improve::test_lessons_dedupe_and_ranking",
+      "status": "passed",
+      "duration_seconds": 0.0028,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_guides_cli_improve::test_routing_stats_overrides_and_score",
+      "status": "passed",
+      "duration_seconds": 0.0052,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_guides_cli_improve::test_improve_auto_in_mock_mode",
+      "status": "passed",
+      "duration_seconds": 8.7138,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_guides_cli_improve::test_cli_commands",
+      "status": "passed",
+      "duration_seconds": 5.4216,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_guides_cli_improve::test_default_command_is_chat",
+      "status": "passed",
+      "duration_seconds": 5.5237,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pipeline_e2e::test_full_build_releases_a_working_agent",
+      "status": "passed",
+      "duration_seconds": 4.7045,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pipeline_e2e::test_acceptance_tests_are_locked_against_builder",
+      "status": "passed",
+      "duration_seconds": 4.4777,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pipeline_e2e::test_escalation_then_resume",
+      "status": "passed",
+      "duration_seconds": 5.6061,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pipeline_e2e::test_budget_exhaustion_escalates_cleanly",
+      "status": "passed",
+      "duration_seconds": 0.0242,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pipeline_e2e::test_upgrade_build_uses_previous_version",
+      "status": "passed",
+      "duration_seconds": 10.8011,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pipeline_e2e::test_unexpected_error_and_unreadable_response_escalate",
+      "status": "passed",
+      "duration_seconds": 0.0567,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pipeline_e2e::test_acceptance_author_can_retire_old_tests_before_lock",
+      "status": "passed",
+      "duration_seconds": 0.0142,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pricing_usage::test_price_schedule_and_cost",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pricing_usage::test_usd_formatting",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pricing_usage::test_week_start",
+      "status": "passed",
+      "duration_seconds": 0.0004,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pricing_usage::test_weekly_tracker_window_and_limits",
+      "status": "passed",
+      "duration_seconds": 0.0021,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_pricing_usage::test_budget",
+      "status": "passed",
+      "duration_seconds": 0.0004,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_parses_files_edits_deletes_and_sections",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_unterminated_block_is_marked_incomplete",
+      "status": "passed",
+      "duration_seconds": 0.0004,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_code_fences_inside_file_are_stripped",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_unsafe_paths_rejected[../evil.py]",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_unsafe_paths_rejected[/etc/passwd]",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_unsafe_paths_rejected[C:/Windows/x.py]",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_unsafe_paths_rejected[a/../../b.py]",
+      "status": "passed",
+      "duration_seconds": 0.0007,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_unsafe_paths_rejected",
+      "status": "passed",
+      "duration_seconds": 0.0007,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_windows_separators_normalised",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_apply_pairs_exact_whitespace_tolerant_and_errors",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_protocol::test_extract_json_variants",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_real_adapters::test_anthropic_adapter_request_and_usage",
+      "status": "passed",
+      "duration_seconds": 0.0078,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_real_adapters::test_openai_adapter_request_and_usage",
+      "status": "passed",
+      "duration_seconds": 0.0041,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_real_adapters::test_gemini_adapter_request_and_usage",
+      "status": "passed",
+      "duration_seconds": 0.0076,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_network_guard_defaults_to_audit_and_tier2_is_always_blocked",
+      "status": "passed",
+      "duration_seconds": 0.0011,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_shipped_config_uses_audit_by_default_and_vendor_default_effort_on_sonnet_roles",
+      "status": "passed",
+      "duration_seconds": 0.0038,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_audit_summary_reads_the_guard_log_and_reports_it_plainly",
+      "status": "passed",
+      "duration_seconds": 0.0025,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_pipeline_uses_audit_for_tier1_and_block_for_tier2",
+      "status": "passed",
+      "duration_seconds": 0.0187,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_release_manifest_and_screen_carry_the_network_audit",
+      "status": "passed",
+      "duration_seconds": 4.9386,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_acknowledgement_is_skipped_in_mock_shown_once_and_needs_a_typed_yes",
+      "status": "passed",
+      "duration_seconds": 0.0053,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_yes_flag_cannot_accept_the_notice_on_the_owners_behalf",
+      "status": "passed",
+      "duration_seconds": 0.001,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_notice_text_matches_the_owner_seats_five_points",
+      "status": "passed",
+      "duration_seconds": 0.0007,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_preflight_shows_the_notice_before_the_first_paid_build_only",
+      "status": "passed",
+      "duration_seconds": 0.0116,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_run_cap_override_and_resume_raise",
+      "status": "passed",
+      "duration_seconds": 4.7395,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_pilot_spec_has_what_the_council_asked_for",
+      "status": "passed",
+      "duration_seconds": 0.0014,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_backtest_of_a_tier2_agent_runs_with_the_network_blocked",
+      "status": "passed",
+      "duration_seconds": 0.4015,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_openai_prices_match_the_vendor_pages_checked_by_the_council",
+      "status": "passed",
+      "duration_seconds": 0.0106,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_estimate_counts_claude_thinking_at_the_configured_effort",
+      "status": "passed",
+      "duration_seconds": 0.0076,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_launchers_are_crlf_and_resume_run_bat_uses_delayed_expansion",
+      "status": "passed",
+      "duration_seconds": 0.0017,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_ping_plan_pings_each_model_at_its_smallest_role_cap",
+      "status": "passed",
+      "duration_seconds": 0.005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_budget_stop_names_the_cap_option",
+      "status": "passed",
+      "duration_seconds": 0.0117,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_round2_reconciliation::test_improve_auto_needs_the_notice_first",
+      "status": "passed",
+      "duration_seconds": 0.0106,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_router_providers::test_router_records_usage_and_caches",
+      "status": "passed",
+      "duration_seconds": 0.014,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_router_providers::test_escalation_model_used",
+      "status": "passed",
+      "duration_seconds": 0.0077,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_router_providers::test_budget_and_weekly_limits_block_calls",
+      "status": "passed",
+      "duration_seconds": 0.0182,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_router_providers::test_human_note_appended",
+      "status": "passed",
+      "duration_seconds": 0.0217,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_router_providers::test_missing_keys_reported",
+      "status": "passed",
+      "duration_seconds": 0.0095,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_router_providers::test_with_retries_classifies_errors",
+      "status": "passed",
+      "duration_seconds": 0.0009,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_sandbox::test_clean_env_strips_secrets",
+      "status": "passed",
+      "duration_seconds": 0.0006,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_sandbox::test_run_pytest_counts_and_failures",
+      "status": "passed",
+      "duration_seconds": 0.3327,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_sandbox::test_collection_error_detected",
+      "status": "passed",
+      "duration_seconds": 0.1723,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_sandbox::test_backtest_metrics_and_thresholds",
+      "status": "passed",
+      "duration_seconds": 0.049,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_sandbox::test_timeout",
+      "status": "passed",
+      "duration_seconds": 1.0071,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_final_review_requires_explicit_valid_approval[{}]",
+      "status": "passed",
+      "duration_seconds": 0.0095,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_final_review_requires_explicit_valid_approval[{\"approved\":false,\"findings\":[]}]",
+      "status": "passed",
+      "duration_seconds": 0.0097,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_final_review_requires_explicit_valid_approval[{\"approved\":\"true\",\"findings\":[]}]",
+      "status": "passed",
+      "duration_seconds": 0.0102,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_final_review_requires_explicit_valid_approval[{\"approved\":true,\"findings\":[\"unparsed major\"]}]",
+      "status": "passed",
+      "duration_seconds": 0.0094,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_final_review_avoids_empty_debugger_loops_and_accepts_case_variants",
+      "status": "passed",
+      "duration_seconds": 0.0138,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_backtest_nonzero_exit_cannot_pass",
+      "status": "passed",
+      "duration_seconds": 0.2691,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_backtest_metrics_must_be_finite_numbers[inf]",
+      "status": "passed",
+      "duration_seconds": 0.0006,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_backtest_metrics_must_be_finite_numbers[-inf]",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_backtest_metrics_must_be_finite_numbers[nan]",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_backtest_metrics_must_be_finite_numbers[True]",
+      "status": "passed",
+      "duration_seconds": 0.0002,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_malformed_numeric_threshold_is_a_reported_failure",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_case_variant_cannot_overwrite_locked_tests",
+      "status": "skipped",
+      "duration_seconds": 0.0,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_guard_blocks_normal_outside_env_readers[open(p).read()]",
+      "status": "passed",
+      "duration_seconds": 0.1018,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_guard_blocks_normal_outside_env_readers[Path(p).read_text()]",
+      "status": "passed",
+      "duration_seconds": 0.1266,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_guard_blocks_normal_outside_env_readers[Path(p).read_bytes()]",
+      "status": "passed",
+      "duration_seconds": 0.1007,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_pytest_failure_exit_overrides_passing_xml",
+      "status": "passed",
+      "duration_seconds": 0.179,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_full_output_cap_is_reserved_before_provider_call",
+      "status": "passed",
+      "duration_seconds": 0.0097,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_cache_distinguishes_generation_settings",
+      "status": "passed",
+      "duration_seconds": 0.0105,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_http_400_does_not_retry_because_message_mentions_rate",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_stage4_verification::test_release_rechecks_backtest_after_final_review_edits",
+      "status": "passed",
+      "duration_seconds": 0.01,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_token_economy::test_compact_prompt_json_preserves_values_and_literal_whitespace",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_token_economy::test_shared_failure_evidence_retains_all_nodes_and_distinct_messages",
+      "status": "passed",
+      "duration_seconds": 0.0004,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_token_economy::test_similar_but_not_identical_errors_are_not_collapsed",
+      "status": "passed",
+      "duration_seconds": 0.0003,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_token_economy::test_contract_schema_keeps_required_safety_fields",
+      "status": "passed",
+      "duration_seconds": 0.0004,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_gate_rejects_skipped_locked_tests",
+      "status": "passed",
+      "duration_seconds": 0.1789,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_gate_rejects_locked_tests_hidden_by_a_conftest",
+      "status": "passed",
+      "duration_seconds": 0.1856,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_gate_rejects_locked_tests_hidden_by_pytest_config_files",
+      "status": "passed",
+      "duration_seconds": 0.38,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_missing_required_matches_parametrised_and_heldout_names",
+      "status": "passed",
+      "duration_seconds": 0.0005,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_contract_renames_uncollectable_files_and_requires_hidden_tests",
+      "status": "passed",
+      "duration_seconds": 4.8103,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_contract_escalates_when_no_hidden_tests_are_produced",
+      "status": "passed",
+      "duration_seconds": 0.0222,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_contract_treats_a_cut_off_block_as_a_problem_to_fix",
+      "status": "passed",
+      "duration_seconds": 4.4738,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_sentinel_env_stops_walk_up_and_direct_read_is_refused",
+      "status": "passed",
+      "duration_seconds": 0.3042,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_network_is_refused_in_block_mode_and_logged_in_audit_mode",
+      "status": "passed",
+      "duration_seconds": 0.393,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_clean_env_sets_dry_run_and_guard_path",
+      "status": "passed",
+      "duration_seconds": 0.0006,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_ensure_env_creates_a_clean_venv_with_pytest",
+      "status": "passed",
+      "duration_seconds": 0.0031,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_timeout_kills_the_whole_process_tree",
+      "status": "passed",
+      "duration_seconds": 2.5098,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_truncated_answer_is_retried_with_a_larger_cap_then_reported",
+      "status": "passed",
+      "duration_seconds": 0.0152,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_cached_answers_are_free_and_served_before_the_budget_check",
+      "status": "passed",
+      "duration_seconds": 0.0098,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_own_api_key_text_is_redacted_before_a_call",
+      "status": "passed",
+      "duration_seconds": 0.0089,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_parallel_calls_cannot_all_slip_under_the_budget",
+      "status": "passed",
+      "duration_seconds": 0.22,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_weekly_tracker_reserves_in_flight_spend",
+      "status": "passed",
+      "duration_seconds": 0.0007,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_every_model_in_use_needs_a_weekly_limit",
+      "status": "passed",
+      "duration_seconds": 0.0081,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_ledger_tolerates_a_truncated_last_line",
+      "status": "passed",
+      "duration_seconds": 0.0012,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_mock_run_cannot_be_resumed_into_paid_models",
+      "status": "passed",
+      "duration_seconds": 2.8208,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_printed_commands_use_python_m_everywhere",
+      "status": "passed",
+      "duration_seconds": 0.0069,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_doctor_ping_covers_every_configured_model",
+      "status": "passed",
+      "duration_seconds": 0.0259,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_preflight_refuses_over_limit_and_low_cap",
+      "status": "passed",
+      "duration_seconds": 0.007,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_build_command_refuses_when_a_model_is_over_its_weekly_limit",
+      "status": "passed",
+      "duration_seconds": 0.02,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_release_reports_estimate_versus_actual_and_calibration",
+      "status": "passed",
+      "duration_seconds": 3.9754,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_provider_errors_are_sorted_into_plain_kinds",
+      "status": "passed",
+      "duration_seconds": 0.0007,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_review_accepts_a_bare_list_and_retries_an_aside_object",
+      "status": "passed",
+      "duration_seconds": 4.0747,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_unreadable_answer_is_not_replayed_on_plain_resume",
+      "status": "passed",
+      "duration_seconds": 4.2736,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_verifier_sees_the_real_diff_after_a_failed_call_and_resume",
+      "status": "passed",
+      "duration_seconds": 5.3816,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_wrong_locked_test_is_re_authored_once_then_released",
+      "status": "passed",
+      "duration_seconds": 6.5842,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_owner_can_accept_a_review_finding_by_note",
+      "status": "passed",
+      "duration_seconds": 6.907,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_run_lock_refuses_a_second_process",
+      "status": "passed",
+      "duration_seconds": 0.4363,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_debug_hypothesis_is_saved_before_the_edit_is_applied",
+      "status": "passed",
+      "duration_seconds": 5.0955,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_backtest_runs_in_a_copy_without_secrets",
+      "status": "passed",
+      "duration_seconds": 4.945,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_released_setup_bat_runs_tests_in_dry_run_with_keys_hidden",
+      "status": "passed",
+      "duration_seconds": 4.3517,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_resume_reports_attachments_that_vanished",
+      "status": "passed",
+      "duration_seconds": 0.0015,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_conversation_is_checkpointed_and_tier_is_confirmed",
+      "status": "passed",
+      "duration_seconds": 0.0319,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_v11_fixes::test_old_guide_sentence_is_gone",
+      "status": "passed",
+      "duration_seconds": 0.001,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_workspace::test_locked_paths_cannot_be_written_or_edited",
+      "status": "passed",
+      "duration_seconds": 0.004,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_workspace::test_apply_reports_edit_of_missing_file_and_allowed_prefixes",
+      "status": "passed",
+      "duration_seconds": 0.0012,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_workspace::test_snapshot_diff_and_ignored_dirs",
+      "status": "passed",
+      "duration_seconds": 0.0062,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_workspace::test_summaries_and_test_inventory",
+      "status": "passed",
+      "duration_seconds": 0.0009,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    },
+    {
+      "nodeid": "tests.test_workspace::test_render_files_truncates_with_summary",
+      "status": "passed",
+      "duration_seconds": 0.0028,
+      "evidence": "verification-evidence/junit-full-suite.xml"
+    }
+  ]
+}

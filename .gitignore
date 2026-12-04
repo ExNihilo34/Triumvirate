@@ -1,0 +1,18 @@
+.env
+.venv/
+runs/
+memory/
+__pycache__/
+*.pyc
+
+# Secrets and personal data (never upload)
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+backups/
+Triumvirate_runs/
+resume_*-*.bat
+*.zip
+*.log
