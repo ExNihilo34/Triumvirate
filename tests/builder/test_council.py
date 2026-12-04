@@ -73,8 +73,23 @@ def test_tier_answer_matches_whole_words_and_respects_none(cfg, tmp_path):
         "none - it only reads stock fundamentals and sorts them in order": 0,
         "no, it just summarizes postgres tables": 0,
         "it reads my repayment schedule": 0,
+        "it sorts records in order of date": 0,
+        "none": 0,
+        "no.": 0,
         "money, it trades": 2,
         "it sends emails": 1,
+        # A side effect named after a leading "no"/"none" still raises the tier.
+        "no money, but it places orders": 2,
+        "none, but it emails me": 1,
+        "no, but it sends messages": 1,
+        # Other word forms count as well.
+        "yes, ordering groceries": 2,
+        "it traded stocks": 2,
+        "it's a crypto trader": 2,
+        "funding transfers": 2,
+        "it makes payouts": 2,
+        "it posted to discord": 1,
+        "it emailed people": 1,
     }
     for i, (answer, tier) in enumerate(cases.items()):
         council, _ = _council(cfg, tmp_path / str(i), ["I need a word counter", "/done", answer, "n"])

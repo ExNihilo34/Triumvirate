@@ -7,8 +7,10 @@
   `TRIUMVIRATE_CLAUDE_CODE=1`).
 - Fix: building later from a saved specification (`build --spec`, or Build in the web interface) no longer turns an
   attached agent you marked "reference only" (`/base none`) into an upgrade of that agent.
-- Fix: the safety-level question now matches whole words, and an answer that starts with "none" or "no" keeps the
-  proposed level, so "none - it reads stock fundamentals and sorts them in order" no longer raises it to tier 2.
+- Fix: the safety-level question now matches whole words, so "it reads stock fundamentals and sorts them in order"
+  no longer raises the agent to tier 2. Common word forms still count ("ordering", "traded", "payouts", "emailed"),
+  a plain "none" or "no" keeps the proposed level, and a side effect named after it still raises the level ("no
+  money, but it places orders" gives tier 2).
 - Fix: `TRIUMVIRATE_CLAUDE_CODE` set in `.env` now applies to builds as well as to `doctor`.
 - Fix: on Windows, a quoted argument in a backtest command (for example `--data "data/sample prices.csv"`) no longer
   reaches the agent with the quote marks still attached.
