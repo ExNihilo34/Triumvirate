@@ -20,7 +20,7 @@ from triumvirate.spec import AgentSpec
 from triumvirate.ui import ScriptedUI
 from triumvirate.usage import UsageTracker
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 # ----------------------------------------------------------------------------- G4: network guard

@@ -1,0 +1,13 @@
+# Gitleaks settings for the secret-scan workflow.
+# Keep the default rules; only skip files whose "secrets" are known fakes or file hashes.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake keys used to test redaction, and SHA-256 file hashes"
+paths = [
+  '''tests/(builder/)?test_external_review_fixes\.py''',
+  '''tests/(builder/)?test_attachments\.py''',
+  '''tests/(builder/)?test_v11_fixes\.py''',
+  '''verification-evidence/.*\.json''',
+]

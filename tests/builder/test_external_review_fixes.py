@@ -18,7 +18,7 @@ from triumvirate.spec import AgentSpec
 from triumvirate.ui import ScriptedUI
 from triumvirate.usage import Budget
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def _pipeline(cfg, run_dir: Path, *, spec: dict = SPEC, run_id: str = "run1", budget: float = 15.0, attachments=None):
@@ -215,7 +215,7 @@ def test_corr7_bad_overrides_are_ignored_with_a_warning_and_rollback_works(app, 
 def test_corr9_lock_is_an_os_lock_stale_files_are_harmless_and_two_takers_cannot_both_win(tmp_path):
     import subprocess
     import sys
-    from tests.test_v11_fixes import _hold_lock_in_another_process
+    from tests.builder.test_v11_fixes import _hold_lock_in_another_process
 
     run_dir = tmp_path / "r"
     run_dir.mkdir()
@@ -345,7 +345,7 @@ def test_corr1_launcher_and_pyproject_are_well_formed():
     import tomllib
 
     tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    bat = (ROOT / "setup_triumvirate.bat").read_text(encoding="utf-8")
+    bat = (ROOT / "setup_triumvirate.bat").read_text(encoding="utf-8")   # the stand-alone setup
     assert bat.count("(") == bat.count(")")
     assert bat.index("python -m pytest tests") < bat.index("copy .env.example .env")
     env_file = ROOT / ".env"

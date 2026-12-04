@@ -29,7 +29,7 @@ from triumvirate.sandbox import Sandbox, clean_env, missing_required, write_sent
 from triumvirate.spec import AgentSpec
 from triumvirate.ui import ScriptedUI
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 from triumvirate.usage import Budget, BudgetExceeded, UsageTracker, WeeklyLimitExceeded
 
 SCRATCH_PROJECT = """
@@ -755,7 +755,7 @@ def test_conversation_is_checkpointed_and_tier_is_confirmed(cfg, tmp_path):
 
 
 def test_old_guide_sentence_is_gone():
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     guide = (root / "Triumvirate_User_Guide.txt").read_text(encoding="utf-8")
     assert "every test and backtest runs with keys removed" not in guide
     assert "runs as you" in guide

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -11,6 +12,37 @@ from typing import Any
 
 APP_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = APP_ROOT / "config" / "triumvirate.toml"
+
+
+def claudia_home() -> Path | None:
+    """Claudia's home folder when the builder runs as part of Claudia (from Claudia 3.0.0).
+
+    The home folder holds the owner's settings, keys, spending history and lessons, so they survive a new
+    version of the code. It is CLAUDIA_HOME when that is set, else a folder named "Claudia" next to the code
+    folder. Inside a test run (pytest or the build sandbox) only an explicit CLAUDIA_HOME counts, so tests never
+    read or write the owner's real files."""
+    explicit = os.environ.get("CLAUDIA_HOME", "").strip()
+    if explicit:
+        return Path(explicit)
+    if os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("TRIUMVIRATE_SANDBOX", "").strip().lower() in (
+            "1", "true", "yes", "on"):
+        return None
+    sibling = APP_ROOT.parent / "Claudia"
+    if (APP_ROOT / "claudia" / "__init__.py").is_file() and sibling.is_dir() and sibling != APP_ROOT:
+        return sibling
+    return None
+
+
+def default_config() -> Path:
+    """The settings file in use: <Claudia home>\\config\\triumvirate.toml when it exists (one set of caps,
+    weekly limits, spending history and keys however the builder is started), else the copy shipped with the
+    code."""
+    home = claudia_home()
+    if home is not None:
+        candidate = home / "config" / "triumvirate.toml"
+        if candidate.is_file():
+            return candidate
+    return DEFAULT_CONFIG
 
 # Pairs (author_role, checker_role) whose providers must differ.
 INDEPENDENCE_RULES: list[tuple[str, str]] = [
@@ -141,7 +173,7 @@ def parse_override(text: str) -> tuple[str, Any]:
 
 def load_config(path: Path | None = None, *, extra_overrides: list[str] | None = None,
                 use_memory_overrides: bool = True) -> Config:
-    path = Path(path) if path else DEFAULT_CONFIG
+    path = Path(path) if path else default_config()
     if not path.exists():
         raise ConfigError(f"Config file not found: {path}")
     with path.open("rb") as fh:

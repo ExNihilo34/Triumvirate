@@ -18,7 +18,7 @@ from triumvirate.spec import AgentSpec
 from triumvirate.ui import ScriptedUI
 from triumvirate.usage import Budget
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 # The owner's pre-set maximums as installed on October 31, 2026 (v1.1.1). v1.2 must not move them.
 INSTALLED_V111_CAPS = {
@@ -363,7 +363,7 @@ def test_cancel_from_a_front_end_is_treated_like_ctrl_c(cfg, tmp_path):
 def test_ui_launcher_is_crlf_and_version_is_1_2():
     from triumvirate import __version__
 
-    assert __version__.startswith("1.2.")
+    assert __version__.startswith("1.3.")   # 1.3.0: the builder inside Claudia 3
     bat = (ROOT / "start_triumvirate_ui.bat").read_bytes()
     assert b"\r\n" in bat and b"\n" not in bat.replace(b"\r\n", b"") and b"python -m triumvirate %* ui" in bat
     assert (ROOT / "triumvirate" / "webui" / "static" / "index.html").exists()

@@ -1,9 +1,19 @@
 """The real vendor adapters, exercised through each SDK against simulated HTTP responses."""
 
+import importlib
 import json
 
-import httpx
 import pytest
+
+
+def _http_lib(sdk_client):
+    """The HTTP library this SDK client is built on (httpx or httpx2, depending on the SDK version installed),
+    so the tests need no extra package of their own."""
+    for cls in type(sdk_client._client).__mro__:
+        root = cls.__module__.split(".")[0]
+        if root in ("httpx", "httpx2"):
+            return importlib.import_module(root)
+    pytest.skip("this SDK version does not use httpx or httpx2")
 
 
 def _sse(events):
@@ -12,10 +22,7 @@ def _sse(events):
 
 def test_anthropic_adapter_request_and_usage(monkeypatch):
     anthropic = pytest.importorskip("anthropic")
-    try:  # newer Anthropic SDKs use httpx2; older ones use httpx
-        import httpx2 as hx
-    except ImportError:
-        hx = httpx
+    hx = _http_lib(anthropic.Anthropic(api_key="test-key"))
     from triumvirate.providers.anthropic_provider import AnthropicProvider
 
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
@@ -61,9 +68,11 @@ def test_openai_adapter_request_and_usage(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     captured = {}
 
-    def handler(request: httpx.Request) -> httpx.Response:
+    hx = _http_lib(openai.OpenAI(api_key="test-key"))
+
+    def handler(request):
         captured["body"] = json.loads(request.content)
-        return httpx.Response(200, json={
+        return hx.Response(200, json={
             "id": "resp_1", "object": "response", "created_at": 0, "status": "completed", "model": "gpt-5.6-terra",
             "output": [{"type": "message", "id": "m1", "status": "completed", "role": "assistant",
                         "content": [{"type": "output_text", "text": "fixed", "annotations": []}]}],
@@ -72,7 +81,7 @@ def test_openai_adapter_request_and_usage(monkeypatch):
             "parallel_tool_calls": True, "tool_choice": "auto", "tools": []})
 
     p = OpenAIProvider()
-    p._client = openai.OpenAI(api_key="test-key", http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+    p._client = openai.OpenAI(api_key="test-key", http_client=hx.Client(transport=hx.MockTransport(handler)))
     c = p.complete(model="gpt-5.6-terra", system="sys", context="ctx", prompt="go", history=None,
                    max_output_tokens=500, effort="medium", cache_key="tv-run-debugger")
     assert c.text == "fixed" and not c.truncated

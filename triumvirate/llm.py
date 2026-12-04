@@ -56,6 +56,9 @@ class OutputCutOff(ProtocolError):
     """A model's answer was cut off at its output cap even after one retry."""
 
 
+_SECRET_ENV_NAME = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|WEBHOOK)", re.I)
+
+
 def redact_keys(text: str) -> tuple[str, int]:
     """Replace literal values of the configured API keys, anything shaped like a vendor key, the wider token
     and webhook shapes, and literal `password = "..."` / `API_KEY=...` values with [REDACTED], in every message
@@ -63,6 +66,14 @@ def redact_keys(text: str) -> tuple[str, int]:
     n = 0
     for name in KEY_ENV_NAMES:
         val = os.environ.get(name, "")
+        if val and len(val) >= 12 and val in text:
+            text = text.replace(val, "[REDACTED]")
+            n += 1
+    # v1.3.0 (inside Claudia): every secret-looking setting in this program's environment is scrubbed too
+    # (Discord token, webhooks...), since the builder now shares one keys file with Claudia.
+    for name, val in list(os.environ.items()):
+        if name in KEY_ENV_NAMES or not _SECRET_ENV_NAME.search(name):
+            continue
         if val and len(val) >= 12 and val in text:
             text = text.replace(val, "[REDACTED]")
             n += 1
