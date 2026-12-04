@@ -85,7 +85,9 @@ Double-click files in C:\AI Agent\Triumvirate:
   demo_offline.bat         free practice run with simulated AI (no keys). It
                            always builds the same small WordCount demo agent,
                            whatever you type: it rehearses the screens, not
-                           the real models.
+                           the real models. Like every build, it needs an
+                           internet connection to install pytest for the
+                           agent's tests.
   run_pilot.bat            the recommended FIRST PAID BUILD: a tiny rehearsal
                            agent, capped at $4 for that build only (section 5)
   start_triumvirate.bat    start a conversation and build an agent (text)
@@ -259,6 +261,9 @@ and do not count against these limits.
    Save and close. Never share this file.
 5. Double-click demo_offline.bat to see a whole build with simulated AI, for
    free. It proves the Windows side works (folders, paths, the test runner).
+   It needs an internet connection: like every build, it installs pytest
+   into the demo agent's own test environment. Without one, the run stops
+   with "Could not install pytest" - connect, then resume it.
 6. Double-click check_setup.bat. It checks the keys and sends one tiny
    request to each of the eight configured models with that model's real
    settings, and prints one line per model: ok, or FAILED with the vendor's
@@ -473,13 +478,20 @@ What happens to each kind of file:
 Shortcut for improving an agent: drag its folder onto upgrade_agent.bat.
 
 Privacy: files named .env, private keys, certificates, session and cookie
-files, pickles and auth files are never read or copied. Anything that looks
-like an API key or webhook address is replaced with [REDACTED] before text
-is sent, and Triumvirate also checks every message it sends to a vendor for
-the literal text of your own keys. Other contents of attached files ARE sent
-to Anthropic, Google and OpenAI, so do not attach anything you would not
-want them to process. A low-cost Gemini model reads the attachments once and
-briefs the others, so the files are not re-sent with every message.
+files, pickles and auth files are never read or copied. In other files,
+these are replaced with [REDACTED] before text is sent: API keys and tokens
+with a known shape (Anthropic, OpenAI, Google, GitHub, Slack, Discord),
+webhook addresses, private-key blocks, and long letter-and-digit values (16
+characters or more) of settings named like an API key, token, secret or
+password (including settings written as JSON, YAML, TOML, INI or Python).
+Triumvirate also checks every message it sends to a vendor for the literal
+text of your own keys. This is a safety net, not a guarantee: a short
+password, a password with symbols such as ! or &, or a key in an unusual
+format is not caught, so do not attach files that hold real keys or
+passwords. Other contents of attached files ARE sent to Anthropic, Google
+and OpenAI, so do not attach anything you would not want them to process.
+A low-cost Gemini model reads the attachments once and briefs the others,
+so the files are not re-sent with every message.
 
 Measuring the old version: when you attach an existing agent, its own tests
 and backtest are run on your PC first (the "champion" baseline) - in a copy

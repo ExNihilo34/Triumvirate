@@ -2,7 +2,7 @@
 
 ## Your keys
 - Your Anthropic, OpenAI and Gemini keys live only in the `.env` file on your own PC. `.env` is never uploaded (see `.gitignore`); this repo ships only `.env.example`, which is empty.
-- Triumvirate redacts API keys and webhook URLs before anything is sent to a model.
+- Before anything is sent to a model, Triumvirate redacts API keys and tokens with a known shape, webhook URLs, private-key blocks, and long letter-and-digit values (16 characters or more) of settings named like an API key, token, secret or password, including settings written as JSON, YAML, TOML, INI or Python. This is a safety net, not a guarantee: a short password, a password with symbols, or a key in an unusual format is not caught, so do not attach files that hold real keys or passwords.
 - Never paste a key into an issue, a pull request or a screenshot. If one leaks, cancel it with the vendor and make a new one.
 
 ## Running agents Triumvirate builds

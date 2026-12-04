@@ -269,7 +269,7 @@ class Council:
                            if self.attachments.base is att else ""))
             if att.skipped_secrets:
                 self.ui.say(f"Skipped secret files (never read or sent): {', '.join(att.skipped_secrets[:6])}")
-            self.ui.say("Note: attached file contents (with keys redacted) are sent to the three AI vendors.")
+            self.ui.say("Note: attached file contents (with keys in common formats redacted) are sent to the three AI vendors.")
             self.ui.data("attachments", {"listing": self.attachments.listing(), "state": self.attachments.to_state()})
             self.analyze_attachments()
         elif cmd == "/files":

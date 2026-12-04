@@ -9,8 +9,10 @@ Supports:
 Token economy: the council sees a short digest every turn; the full text is read once by a
 cheap long-context model (the attachment analyst), and later stages get only bounded excerpts.
 
-Safety: secret files (.env, keys, certificates) are never read, and anything that looks like an
-API key or webhook URL is redacted before text leaves your computer.
+Safety: secret files (.env, keys, certificates) are never read. API keys and tokens with a known shape, webhook
+URLs, private-key blocks and long letter-and-digit values of settings named like a key, token, secret or password
+(in .env, JSON, YAML, TOML, INI or Python form) are redacted before text leaves your computer. Redaction is best
+effort: a short password, one with symbols, or a key in an unusual format can still get through.
 """
 
 from __future__ import annotations
@@ -34,8 +36,9 @@ SKIP_DIRS = IGNORED_DIRS | {"runs", "dist", "build", "site-packages", ".idea", "
 
 _SAFE_SECRET_SUFFIXES = (".example", ".sample", ".template")
 _SECRET_NAME = re.compile(
-    r"(^\.env($|\.)|^secrets?\b|credential|password|^id_rsa|^id_ed25519|\.pem$|\.key$|\.pfx$|\.p12$|"
-    r"^token(s)?(\.|$)|service[-_]?account.*\.json$|\.(pickle|pkl|netrc|pypirc|npmrc)$|^_?netrc$|^auth\.json$|"
+    r"(^\.env($|\.)|^\.envrc$|^secrets?\b|credential|password|^id_(rsa|dsa|ecdsa|ed25519)|\.pem$|\.key$|\.pfx$|"
+    r"\.p12$|^token(s)?(\.|$)|service[-_]?account.*\.json$|^client[-_]?secret.*\.json$|"
+    r"api[-_]?keys?\.(json|ya?ml|toml|txt|ini|cfg|conf)$|\.(pickle|pkl|netrc|pypirc|npmrc)$|^_?netrc$|^auth\.json$|"
     r"^\.?(aws|azure|gcloud)[-_]?(credentials|config)$|\.session$|cookies\.(txt|json)$)", re.I)
 
 _KEY_PATTERNS = [
@@ -46,7 +49,21 @@ _KEY_PATTERNS = [
     re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
     re.compile(r"https://(?:ptb\.|canary\.)?discord(?:app)?\.com/api/webhooks/\S+"),
     re.compile(r"https://hooks\.slack\.com/services/\S+"),
-    re.compile(r"(?i)\b((?:api[_-]?key|secret|token|password|passwd|bearer)\s*[=:]\s*['\"]?)([A-Za-z0-9_\-\.\/+]{16,})"),
+    re.compile(r"\b[MNO][DTjz](?=[A-Za-z0-9_\-.]{0,100}\d)[A-Za-z0-9]{21,26}\.[A-Za-z0-9_\-]{6,7}\."
+               r"[A-Za-z0-9_\-]{27,}"),  # Discord bot token (see _KEY_SHAPES in llm.py)
+    # a private-key block: only key-body characters between the markers (see _WIDE_SHAPES in llm.py)
+    re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----(?:\\[rn]|[A-Za-z0-9+/=\s:,]|-(?!----BEGIN)){0,20000}?"
+               r"-----END [A-Z ]*PRIVATE KEY-----"),
+    # Last (keeps the name): the value of a setting named like a key, with or without a prefix (broker_api_key),
+    # in .env, JSON, YAML, TOML, INI or Python form ("api_key": "...", discord_token: ..., API_KEY: str = "..."),
+    # on the same line as the name. A quoted value counts unless it starts with "." (a module path). A value
+    # without quotes counts only when it mixes letters and digits (a digit, letters, a digit again), as generated
+    # keys do, so names in code (max_tokens=settings.max_output_tokens, tokens = tokenizer.encode(text),
+    # _X509_TOKEN_TYPE) are left alone.
+    re.compile(r"(?i)((?:api[_-]?key|secret|token|password|passwd|bearer)[\w-]{0,100}['\"]?\]?"
+               r"(?:[ \t]*:[ \t]*[A-Za-z_][\w.\[\]| ]{0,60}?[ \t]*=|[ \t]*[=:])[ \t]*(['\"])?)"
+               r"(?(2)(?!\.)|(?!\.)(?=[A-Za-z0-9_\-./+=]{0,100}?\d[A-Za-z]{1,40}\d))"
+               r"([A-Za-z0-9_\-\.\/+=]{16,})"),
 ]
 
 

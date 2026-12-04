@@ -14,7 +14,7 @@ Version 1.1 incorporated the findings of a seven-seat advisory council review of
 
 1. Click the green **Code** button on this page, then **Download ZIP**, and unzip it (or `git clone` it).
 2. Follow the Quick start below: install Python, double-click `setup_triumvirate.bat`, then add your own API keys to `.env`.
-3. Try `demo_offline.bat` first: it uses simulated models, needs no keys and costs nothing.
+3. Try `demo_offline.bat` first: it uses simulated models, needs no keys and costs nothing. Like every build, it needs an internet connection to install pytest into the demo agent's test environment.
 
 Triumvirate runs from the folder you downloaded (`setup_triumvirate.bat`, or `pip install -r requirements.txt` then `python -m triumvirate` inside the folder). Installing it as a package with `pip install .` is not supported: the settings in `config/` are not copied.
 
@@ -25,7 +25,7 @@ The folder layout in the guide (`C:\AI Agent\...`) is only the suggested default
 1. Install Python 3.11+ from python.org (tick **Add python.exe to PATH**).
 2. Double-click `setup_triumvirate.bat` (creates `.venv`, installs packages, runs the offline tests and says whether they passed, creates `.env`).
 3. Open `.env` in Notepad and paste your `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and `GEMINI_API_KEY`.
-4. Double-click `demo_offline.bat` (simulated models, no keys, no cost: it always builds the same small WordCount demo), then `check_setup.bat` (pings all eight configured models once, a few cents).
+4. Double-click `demo_offline.bat` (simulated models, no keys, no cost: it always builds the same small WordCount demo; it needs an internet connection to install pytest for the demo agent's tests), then `check_setup.bat` (pings all eight configured models once, a few cents).
 5. Recommended first paid build: `run_pilot.bat` (a tiny rehearsal agent, run cap $4 for that build only; user guide section 5). The first paid build shows a one-time notice and asks you to type `yes`. Then `start_triumvirate.bat` (command line) or `start_triumvirate_ui.bat` (web interface in your browser) for your real agents.
 
 Optional: if you have a Claude plan, the Claude roles can use it instead of `ANTHROPIC_API_KEY`. Double-click `install_claude_code.bat`, then `check_claude_code.bat`, then set `enabled = true` under `[claude_code]` in `config\triumvirate.toml`. It is off by default.
@@ -74,7 +74,7 @@ Attach an **existing agent folder or script** to build an improved version: its 
 
 Attach **documents** (.md, .txt, .pdf, .docx, .html) as reference material and **data** (.csv, .json, ...) that is copied into the new agent's `data/` folder (useful for backtests).
 
-Secret files (`.env`, keys, certificates, session/cookie/pickle/auth files) are never read, anything that looks like an API key or webhook URL is redacted before text is sent to the model vendors, and every outgoing message is checked for the literal text of your own keys. A cheap long-context model (Gemini Flash) reads attachments once and briefs the council, so the files are not re-sent every turn.
+Secret files (`.env`, keys, certificates, session/cookie/pickle/auth files) are never read. In the files that are read, these are redacted before text is sent to the model vendors: API keys and tokens with a known shape (Anthropic, OpenAI, Google, GitHub, Slack, Discord bot tokens), webhook URLs, private-key blocks, and long letter-and-digit values (16 characters or more) of settings named like an API key, token, secret or password, whether written as `NAME=value`, JSON, YAML, TOML, an INI file or Python. Every outgoing message is also checked for the literal text of your own keys. Redaction is a safety net, not a guarantee: a short password, a password with symbols such as `!` or `&`, or a key in an unusual format is not caught, so do not attach files that hold real keys or passwords. A cheap long-context model (Gemini Flash) reads attachments once and briefs the council, so the files are not re-sent every turn.
 
 ## Costs and limits
 
@@ -119,7 +119,7 @@ Released agents go to the folder above Triumvirate (`C:\AI Agent\<Name>`), guide
 | File | What it does |
 | --- | --- |
 | `setup_triumvirate.bat` | One-time setup (safe to run again): creates `.venv`, installs packages, runs the offline tests and creates `.env`. |
-| `demo_offline.bat` | A free rehearsal with simulated models: no keys, no cost, always builds the same small WordCount demo. |
+| `demo_offline.bat` | A free rehearsal with simulated models: no keys, no cost, always builds the same small WordCount demo. Needs an internet connection to install pytest for the demo agent's tests. |
 | `check_setup.bat` | Checks your keys and pings every configured model once (a few cents in total). |
 | `run_pilot.bat` | The recommended first paid build: a tiny rehearsal agent with a $4 cap for that build only. |
 | `start_triumvirate.bat` | Starts a planning conversation in the command window (extra words pass through, e.g. `status`). |
@@ -176,7 +176,7 @@ Generated code runs on your PC, as you. What Triumvirate guarantees: keys are st
 ## Development
 
 ```
-python -m pytest             # 239 cases; 238 passed + 1 platform skip, offline (simulated models)
+python -m pytest             # 250 cases; 249 passed + 1 platform skip, offline (simulated models)
 ```
 
 
