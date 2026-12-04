@@ -28,6 +28,8 @@ The folder layout in the guide (`C:\AI Agent\...`) is only the suggested default
 4. Double-click `demo_offline.bat` (simulated models, no keys, no cost: it always builds the same small WordCount demo), then `check_setup.bat` (pings all eight configured models once, a few cents).
 5. Recommended first paid build: `run_pilot.bat` (a tiny rehearsal agent, run cap $4 for that build only; user guide section 5). The first paid build shows a one-time notice and asks you to type `yes`. Then `start_triumvirate.bat` (command line) or `start_triumvirate_ui.bat` (web interface in your browser) for your real agents.
 
+Optional: if you have a Claude plan, the Claude roles can use it instead of `ANTHROPIC_API_KEY`. Double-click `install_claude_code.bat`, then `check_claude_code.bat`, then set `enabled = true` under `[claude_code]` in `config\triumvirate.toml`. It is off by default.
+
 ## The web interface (version 1.2)
 
 Double-click `start_triumvirate_ui.bat`. A window prints an address and your browser opens it. Everything the command line does is there: the planning conversation (with a live draft of the specification and a strip showing whether the three advisors or Triumvirate alone answered), the estimate and the confirmation prompts, a seven-stage build track with a live log and cost meters, every run folder with its records, resuming after an escalation, this week's spending per model against your caps, lessons and routing statistics, and a read-only view of the settings. It runs only on your PC (`127.0.0.1`), needs no new packages, and requires a one-time key printed in that window so no other web page can drive it. Keep the window open while you use the interface; a build that is running keeps its saved progress if you close it.

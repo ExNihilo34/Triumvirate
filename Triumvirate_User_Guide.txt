@@ -133,6 +133,13 @@ REQUIRED
    Claude 5.5 models "think" before answering; the thinking is billed as
    output tokens. Triumvirate sets how much they think per job (the effort
    setting) and includes it in the estimate.
+   Optional, instead of this key: if you have a Claude plan, the Claude
+   roles can run through the Claude Code program signed in with that plan.
+   Double-click install_claude_code.bat, then check_claude_code.bat, then
+   set enabled = true under [claude_code] in config\triumvirate.toml. It is
+   off by default. Those calls are recorded at $0 and use your plan's own
+   usage limits instead of Triumvirate's caps; the Gemini and OpenAI roles
+   still need their API keys.
 
 3) OpenAI API account (ChatGPT models)                  Pay as you go
    https://platform.openai.com/api-keys  ->  Create new secret key
