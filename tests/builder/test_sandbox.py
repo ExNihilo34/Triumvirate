@@ -1,7 +1,7 @@
 import os
 import sys
 
-from triumvirate.sandbox import Sandbox, check_thresholds, clean_env
+from triumvirate.sandbox import Sandbox, check_thresholds, clean_env, split_command
 
 
 def test_clean_env_strips_secrets(monkeypatch, tmp_path):
@@ -55,6 +55,17 @@ def test_backtest_metrics_and_thresholds(tmp_path):
     assert check_thresholds(metrics, {"win_rate": ">=0.55", "drawdown": "<=0.4"}) == []
     problems = check_thresholds(metrics, {"win_rate": ">0.7", "sharpe": ">=1", "x": "about 3"})
     assert len(problems) == 3
+
+
+def test_backtest_command_quotes_are_removed_on_windows():
+    import subprocess
+
+    cmd = 'python -m pkg.backtest --data "data/sample prices.csv" --raw data\\x.csv --name \'a b\''
+    args = split_command(cmd, windows=True)
+    assert args == ["python", "-m", "pkg.backtest", "--data", "data/sample prices.csv", "--raw", "data\\x.csv",
+                    "--name", "a b"]
+    assert subprocess.list2cmdline(args[3:5]) == '--data "data/sample prices.csv"'
+    assert split_command('python bt.py --data "a b.csv"', windows=False) == ["python", "bt.py", "--data", "a b.csv"]
 
 
 def test_timeout(tmp_path):
