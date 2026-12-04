@@ -14,9 +14,6 @@ dependencies = [
     "pytest>=8.0",
 ]
 
-[project.scripts]
-triumvirate = "triumvirate.cli:main"
-
 [tool.setuptools.packages.find]
 include = ["triumvirate*"]
 

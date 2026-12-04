@@ -16,6 +16,8 @@ This working copy includes focused correctness, Windows permission-check, cost-r
 2. Follow the Quick start below: install Python, double-click `setup_triumvirate.bat`, then add your own API keys to `.env`.
 3. Try `demo_offline.bat` first: it uses simulated models, needs no keys and costs nothing.
 
+Triumvirate runs from the folder you downloaded (`setup_triumvirate.bat`, or `pip install -r requirements.txt` then `python -m triumvirate` inside the folder). Installing it as a package with `pip install .` is not supported: the settings in `config/` are not copied.
+
 The folder layout in the guide (`C:\AI Agent\...`) is only the suggested default; finished agents go to the folder above Triumvirate, wherever you put it.
 
 ## Quick start (Windows)

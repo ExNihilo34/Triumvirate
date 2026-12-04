@@ -173,9 +173,13 @@ def parse_override(text: str) -> tuple[str, Any]:
 
 def load_config(path: Path | None = None, *, extra_overrides: list[str] | None = None,
                 use_memory_overrides: bool = True) -> Config:
+    explicit = path is not None
     path = Path(path) if path else default_config()
     if not path.exists():
-        raise ConfigError(f"Config file not found: {path}")
+        hint = "" if explicit else (" Run Triumvirate from its downloaded folder (setup_triumvirate.bat, or "
+                                    "'python -m triumvirate' inside it); 'pip install .' does not copy the "
+                                    "config folder.")
+        raise ConfigError(f"Config file not found: {path}.{hint}")
     with path.open("rb") as fh:
         raw = tomllib.load(fh)
 
