@@ -105,6 +105,18 @@ def test_settings_default_off_and_env_override(cfg, monkeypatch):
     assert claude_code_settings(cfg)["enabled"] is False
 
 
+def test_switch_in_env_file_counts_for_builds(cfg, monkeypatch):
+    # TRIUMVIRATE_CLAUDE_CODE=0 in .env must switch Claude Code off for builds too, not only for doctor.
+    monkeypatch.setattr(ccp, "find_executable", lambda configured=None: None)
+    monkeypatch.setenv("TRIUMVIRATE_CLAUDE_CODE", "")  # restored after the test; .env fills it in
+    for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+        monkeypatch.setenv(k, "x")
+    (cfg.app_root / ".env").write_text("TRIUMVIRATE_CLAUDE_CODE=0\n", encoding="utf-8")
+    cfg.raw["claude_code"] = {"enabled": True}
+    router = make_router(cfg, mock=False)
+    assert getattr(router.providers["anthropic"], "billing", "") != "subscription"
+
+
 def test_router_uses_plan_at_zero_cost_without_anthropic_key(cfg, tmp_path, monkeypatch):
     monkeypatch.setattr(ccp, "find_executable", lambda configured=None: "claude")
     monkeypatch.setattr(ccp.subprocess, "run", lambda cmd, **kw: _proc(OK))
