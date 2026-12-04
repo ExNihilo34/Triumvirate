@@ -340,7 +340,7 @@ same five points the screen shows, in plain words:
 1. Double-click start_triumvirate.bat (or start_triumvirate_ui.bat for the
    web interface, section 6a; the steps are the same).
 2. Describe what you want in plain words, for example:
-     "An agent that checks my Costco order on Uber Eats every Sunday and
+     "An agent that checks my weekly grocery order every Sunday and
       sends me a Discord summary for approval before ordering."
 3. Answer the follow-up questions; at most three come at a time. Your first
    message, and every message that brings something new (a goal, a feature,
@@ -539,7 +539,7 @@ them once a week:
 ==============================================================================
 
 Triumvirate prints, and saves:
-- LOCATION: the agent's folder, e.g. C:\AI Agent\CostcoOrderer
+- LOCATION: the agent's folder, e.g. C:\AI Agent\GroceryOrderer
 - USER GUIDE: C:\AI Agent\Guides\<Name>_v<version>_User_Guide.txt
   (also copied into the agent folder as USER_GUIDE.txt)
 - CHECKS: what actually ran, e.g. "9 of 9 tests passed (3 acceptance +

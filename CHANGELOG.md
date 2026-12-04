@@ -31,7 +31,7 @@
 - SECURITY.md: if the "Report a vulnerability" button is not shown, open an issue that only asks for a private
   contact, with no details of the problem.
 - The tests now run in GitHub Actions on Windows and Linux, with Python 3.11 and 3.13.
-- The `council/` review records no longer include private project details.
+- The `council/` review records and the user guide's examples no longer include private project details.
 - `.gitignore` now covers Python build output (`build/`, `dist/`, `*.egg-info/`).
 
 ## 1.3.0 — November 30, 2026
