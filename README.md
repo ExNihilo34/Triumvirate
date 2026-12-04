@@ -111,6 +111,61 @@ Triumvirate/
 
 Released agents go to the folder above Triumvirate (`C:\AI Agent\<Name>`), guides to `C:\AI Agent\Guides`.
 
+### Windows launchers (double-click)
+
+| File | What it does |
+| --- | --- |
+| `setup_triumvirate.bat` | One-time setup (safe to run again): creates `.venv`, installs packages, runs the offline tests and creates `.env`. |
+| `demo_offline.bat` | A free rehearsal with simulated models: no keys, no cost, always builds the same small WordCount demo. |
+| `check_setup.bat` | Checks your keys and pings every configured model once (a few cents in total). |
+| `run_pilot.bat` | The recommended first paid build: a tiny rehearsal agent with a $4 cap for that build only. |
+| `start_triumvirate.bat` | Starts a planning conversation in the command window (extra words pass through, e.g. `status`). |
+| `start_triumvirate_ui.bat` | Opens the web interface in your browser; keep the window open while you use it. |
+| `resume_run.bat` | Continues a build that stopped to ask you something, optionally with a note of guidance. |
+| `upgrade_agent.bat` | Drag an existing agent's folder onto it to build an improved version. |
+| `show_weekly_usage.bat` | Shows this week's spending per model against your weekly limits. |
+| `install_claude_code.bat` | Installs Claude Code with Anthropic's official installer and starts the sign-in with your Claude plan. |
+| `check_claude_code.bat` · `check_claude_code.py` | Makes one tiny test call per Claude model through Claude Code; changes nothing. |
+
+### Other files at the top level
+
+| File | What it is |
+| --- | --- |
+| `Triumvirate_User_Guide.txt` | The full plain-text user guide (version 1.2.0): setup, costs, every command, safety and troubleshooting. |
+| `.env.example` | Template for your API keys. Copy it to `.env`; `.env` is never uploaded. |
+| `requirements.txt` · `pyproject.toml` | The Python packages Triumvirate needs, and its package and test settings. |
+| `CHANGELOG.md` · `VERSION` | What changed in each version, and the current version number. |
+| `SECURITY.md` · `LICENSE` | How keys are kept safe and how to report a problem; the MIT licence. |
+| `STAGE4_VERIFICATION.md` | The October 2026 verification report: reproductions, fixes, measured savings and known limits. |
+| `Triumvirate-verification-report.md` | An earlier draft of the same report, kept for the record. |
+| `Triumvirate-changes.patch` | The code changes from that verification, as one patch file, kept for reference. |
+| `verification-evidence/` | Raw results behind the report: environment details, test results (JUnit XML) and file checksums. |
+| `.gitleaks.toml` · `.github/workflows/` | The automatic secret scan (blocks uploads that contain keys) and the test run on every change. |
+
+### Inside `triumvirate/` (the program)
+
+| File | What it does |
+| --- | --- |
+| `cli.py` · `__main__.py` | The command line (`python -m triumvirate ...`). |
+| `council.py` | The planning conversation: Claude, Gemini and ChatGPT advise, and you get one combined reply per turn. |
+| `spec.py` | The written specification you approve before a build. |
+| `estimate.py` · `calibration.py` | The cost estimate shown before you approve, and how far past estimates were from real costs. |
+| `acknowledgement.py` | The one-time notice before your first paid build. |
+| `attachments.py` | Files you attach to the planning conversation. |
+| `pipeline.py` | The seven-stage production pipeline that writes, reviews, tests, debugs and packages the agent. |
+| `llm.py` · `runtime.py` | Picks the model for each role, enforces budgets, caches replies and records spend. |
+| `providers/` | One adapter per AI service (Anthropic, Claude Code, OpenAI, Gemini) plus a free simulated one for demos and tests. |
+| `prompts/` | The instructions given to each role (planner, builder, reviewer, debugger and so on). |
+| `protocol.py` | Reads the models' answers: files, edits, sections and JSON. |
+| `workspace.py` | The agent's project folder: locked files, snapshots and diffs. |
+| `sandbox.py` · `sandbox_guard/` | Runs the generated code's installs and tests in isolation, with a network guard. |
+| `backtest.py` | Re-checks a released agent against its recorded results, with no model cost. |
+| `guides.py` | Writes each agent's plain-text user guide and startup steps (no model cost). |
+| `ledger.py` · `usage.py` · `pricing.py` · `report.py` | Per-build records, weekly spending limits, token prices and cost reports. |
+| `lessons.py` · `improve.py` | Self-improvement: lessons from past builds, routing statistics and benchmark-tested upgrades with rollback. |
+| `config.py` · `envfile.py` | Loads `config/triumvirate.toml` and your `.env`. |
+| `ui.py` · `webui/` | The console screens, and the local web interface (`server.py`, `sessions.py`, `static/`). |
+
 ## Safety model in one paragraph
 
 Generated code runs on your PC, as you. What Triumvirate guarantees: keys are stripped from the test environment and your key text is redacted from every vendor message; run folders live outside the Triumvirate folder and a placeholder `.env` stops `.env` loaders from walking up; `.env` reads outside the work folder and non-local network connections are recorded and reported at release for everyday agents and refused for agents that spend money or act irreversibly (`[sandbox] network`, default `audit`); each agent's tests run in a clean venv with pytest, in dry-run mode, with a timeout that kills the whole process tree; released agents' `setup_and_test.bat` and `triumvirate backtest` never run tests beside a live `.env`; every locked test must be collected and pass before release. What it does not guarantee: an operating-system boundary. Code written to misbehave can work around these; pip installs come from the public internet.
